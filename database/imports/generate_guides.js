@@ -1,13 +1,16 @@
 
-from pathlib import Path
+const fs = require("node:fs");
+const path = require("node:path");
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-OUTPUT_DIR = BASE_DIR / "seed" / "guides"
+const BASE_DIR = path.resolve(__dirname, "..");
 
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+const OUTPUT_DIR = process.env.OUTPUT_DIR ||
+    path.join(BASE_DIR, "seed", "guides");
 
-guides = {
-    "after-hours-support_v1.md": """# After-hours support
+fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+
+const guides = {
+    "after-hours-support_v1.md": `# After-hours support
 
 ## Support hours
 
@@ -18,9 +21,9 @@ Regular support is available Monday-Friday, 08:00-16:00.
 - Contact the emergency support team.
 - Provide your laptop asset tag.
 - Describe the problem.
-""",
+`,
 
-    "after-hours-support_v2.md": """# After-hours support
+    "after-hours-support_v2.md": `# After-hours support
 
 ## Support hours
 
@@ -41,9 +44,9 @@ Regular support is available Monday-Friday, 08:00-16:00.
 - Suspected security incident.
 
 Non-critical issues should be reported during regular support hours.
-""",
+`,
 
-    "laptop-troubleshooting_v1.md": """# Laptop troubleshooting
+    "laptop-troubleshooting_v1.md": `# Laptop troubleshooting
 
 ## Laptop does not start
 
@@ -53,9 +56,9 @@ Non-critical issues should be reported during regular support hours.
 4. Try turning on the laptop again.
 
 If the problem continues, contact IT support with your asset tag.
-""",
+`,
 
-    "vpn-connection_v1.md": """# VPN connection
+    "vpn-connection_v1.md": `# VPN connection
 
 ## Connection problems
 
@@ -65,9 +68,9 @@ If the problem continues, contact IT support with your asset tag.
 4. Reconnect to the VPN.
 
 Contact IT support if the connection fails repeatedly.
-""",
+`,
 
-    "password-reset_v1.md": """# Password reset
+    "password-reset_v1.md": `# Password reset
 
 ## Resetting your password
 
@@ -77,9 +80,9 @@ Contact IT support if the connection fails repeatedly.
 4. Sign in using the new password.
 
 Never share your password with other users.
-""",
+`,
 
-    "windows-updates_v1.md": """# Windows updates
+    "windows-updates_v1.md": `# Windows updates
 
 ## Installing updates
 
@@ -90,9 +93,9 @@ Never share your password with other users.
 5. Restart the laptop if required.
 
 Save your work before restarting.
-""",
+`,
 
-    "wifi-troubleshooting_v1.md": """# Wi-Fi troubleshooting
+    "wifi-troubleshooting_v1.md": `# Wi-Fi troubleshooting
 
 ## Wireless connection problems
 
@@ -102,12 +105,15 @@ Save your work before restarting.
 4. Restart the laptop.
 
 Contact IT support if the issue continues.
-"""
+`
+};
+
+for (const [filename, content] of Object.entries(guides)) {
+    const filepath = path.join(OUTPUT_DIR, filename);
+
+    fs.writeFileSync(filepath, content, "utf8");
+
+    console.log(`Created: ${filename}`);
 }
 
-for filename, content in guides.items():
-    filepath = OUTPUT_DIR / filename
-    filepath.write_text(content, encoding="utf-8")
-    print(f"Created: {filename}")
-
-print("All guides generated successfully.")
+console.log("All guides generated successfully.");

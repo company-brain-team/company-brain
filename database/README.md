@@ -9,9 +9,9 @@ The database is hosted on LXC 3 using MariaDB 11.8. The backend application conn
 ## 2. Technologies
 
 - MariaDB 11.8
-- Python 3.13
-- PyMySQL
-- ReportLab
+- Node.js and npm
+- mysql2
+- PDFKit and csv-parse
 - SQL migrations
 - CSV, JSON, PDF and Markdown
 - Cron and mariadb-dump
@@ -32,11 +32,12 @@ school-project/
 │   │   ├── agreements/
 │   │   └── guides/
 │   ├── imports/
-│   │   ├── generate_agreements.py
-│   │   ├── generate_guides.py
-│   │   └── import_data.py
+│   │   ├── generate_agreements.js
+│   │   ├── generate_guides.js
+│   │   └── import_data.js
 │   ├── backups/
-│   └── requirements.txt
+│   ├── package.json
+│   └── package-lock.json
 ├── docs/
 │   └── erd.md
 ├── scripts/
@@ -102,20 +103,21 @@ These migrations are intended for initial database setup.
 
 ## 7. Data Import
 
-Create and activate a Python virtual environment:
+Install the Node.js dependencies:
 
 ```bash
 cd /opt/school-project/database
 
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+npm ci
 ```
 
 Run the import tool:
 
 ```bash
-python imports/import_data.py
+read -rsp "MariaDB root password: " DB_PASSWORD
+echo
+DB_PASSWORD="$DB_PASSWORD" node imports/import_data.js
+unset DB_PASSWORD
 ```
 
 The import tool reads CSV, JSON, PDF and Markdown files and inserts or updates the corresponding database records.
@@ -171,7 +173,7 @@ The backup schedule runs daily at 02:00 server time. Automated backup files are 
 
 The backup process uses a dedicated database account and a protected credentials file.
 
-Manual backup creation, automated script execution and database restoration have been tested successfully. The first scheduled cron execution remains to be verified.
+Manual backup creation, automated script execution and database restoration have been tested successfully. The first scheduled cron execution was verified successfully on December 10, 2026.
 
 ## 11. Backend Connection
 
@@ -207,10 +209,15 @@ The following tests were completed successfully:
 - Automated backup script execution
 - Remote database connection from LXC 2
 - Backend read-only permission verification
+- JavaScript importer tested against a separate restore database
+- All 35 database records verified after JavaScript import
+- JavaScript PDF generator tested successfully with five PDF files
+- JavaScript Markdown generator tested with seven files identical to the original files
+- Scheduled nightly backup execution verified
 
 ## 13. Limitations and Further Work
 
-MariaDB was selected because it was already installed in the provided container. The assignment specifies PostgreSQL backup tooling, so approval of the MariaDB substitution remains pending.
+MariaDB was selected because it was already installed in the provided container. The assignment specifies PostgreSQL backup tooling, so the MariaDB substitution has been approved by the project team.
 
 Guide ownership of the current version and consistency between ticket customers and laptop owners are handled by the import process rather than additional database constraints.
 

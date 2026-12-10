@@ -1,4 +1,0 @@
-charset-normalizer==3.5.3
-pillow==13.0.0
-PyMySQL==1.2.4
-reportlab==5.1.3
