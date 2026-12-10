@@ -1,0 +1,57 @@
+
+[
+    {
+        "id": 1,
+        "ticket_number": "TK-1001",
+        "customer_id": 1,
+        "laptop_id": 1,
+        "title": "Laptop does not start",
+        "status": "open",
+        "description": "Customer reports that laptop LT-1042 does not power on."
+    },
+    {
+        "id": 2,
+        "ticket_number": "TK-1002",
+        "customer_id": 2,
+        "laptop_id": 2,
+        "title": "VPN connection failure",
+        "status": "in_progress",
+        "description": "Customer cannot connect to the company VPN."
+    },
+    {
+        "id": 3,
+        "ticket_number": "TK-1003",
+        "customer_id": 3,
+        "laptop_id": 3,
+        "title": "Slow computer performance",
+        "status": "resolved",
+        "description": "Unnecessary startup applications were disabled."
+    },
+    {
+        "id": 4,
+        "ticket_number": "TK-1004",
+        "customer_id": 1,
+        "laptop_id": 1,
+        "title": "Windows update failure",
+        "status": "closed",
+        "description": "Windows updates were successfully installed."
+    },
+    {
+        "id": 5,
+        "ticket_number": "TK-1005",
+        "customer_id": 4,
+        "laptop_id": 4,
+        "title": "Password reset",
+        "status": "open",
+        "description": "Customer requires assistance resetting their password."
+    },
+    {
+        "id": 6,
+        "ticket_number": "TK-1006",
+        "customer_id": 5,
+        "laptop_id": 5,
+        "title": "Wi-Fi connection issues",
+        "status": "in_progress",
+        "description": "Laptop frequently disconnects from wireless networks."
+    }
+]

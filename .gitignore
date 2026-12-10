@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Database backups
+database/backups/
+*.sql.gz
+
+# Credentials
+.env
+.env.*
+*.cnf
+*.pem
+*.key
+
+# Logs
+*.log
