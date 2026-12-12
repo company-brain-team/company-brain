@@ -1,6 +1,8 @@
 # Company Brain API
 
-Java backend for person 3. Version 0.1 is read-only and uses the same customers, laptops, tickets, guides and agreement PDFs as the database branch seed.
+Java backend for person 3. Version 0.2 is read-only and uses the same customers, laptops, tickets, guides and agreement PDFs as the database branch seed.
+
+The classes are ordinary Java. `ApiController` receives the request. `SampleCompanyRepository` walks the lists with a `for` loop. `MariaDbCompanyRepository` runs one SQL query per method and reads the rows with `while (rows.next())`. A record such as `Customer` is only the fields of one row.
 
 `LT-1042` belongs to Matti Virtanen at Nordic IT Oy. The open ticket is `TK-1001`. The current after-hours guide is version 2. Version 1 is stored and is not returned by search.
 
@@ -58,7 +60,7 @@ $env:DB_PASSWORD = "the password shared for backend_user"
 mvn spring-boot:run
 ```
 
-Those host values are already the defaults. Only `DB_PASSWORD` has to be set. The account is read-only. Guide search uses the current version, which is what the import tool marks with `current_version_id`.
+Those host values are already the defaults. Only `DB_PASSWORD` has to be set. The account is read-only. Guide search uses the current version. In the database that is the row pointed to by `current_version_id`. In the sample files, `after-hours-support_v2.md` replaces version 1 because the number 2 is higher.
 
 ## Not in this version
 

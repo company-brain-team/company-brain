@@ -12,7 +12,6 @@ import java.sql.Statement;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.mariadb.MariaDBContainer;
@@ -41,7 +40,7 @@ class MariaDbRepositoryTest {
         dataSource.setUsername(db.getUsername());
         dataSource.setPassword(db.getPassword());
         try {
-            MariaDbCompanyRepository repository = new MariaDbCompanyRepository(new JdbcTemplate(dataSource));
+            MariaDbCompanyRepository repository = new MariaDbCompanyRepository(dataSource);
 
             LaptopLookup lookup = repository.laptop("LT-1042");
             assertEquals("Matti Virtanen", lookup.customer().name());

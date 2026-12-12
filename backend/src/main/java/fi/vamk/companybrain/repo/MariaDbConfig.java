@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
-import org.springframework.jdbc.core.JdbcTemplate;
 
 import com.zaxxer.hikari.HikariDataSource;
 
@@ -34,6 +33,6 @@ public class MariaDbConfig {
 
     @Bean
     CompanyRepository companyRepository(DataSource dataSource) {
-        return new MariaDbCompanyRepository(new JdbcTemplate(dataSource));
+        return new MariaDbCompanyRepository(dataSource);
     }
 }
