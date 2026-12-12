@@ -31,6 +31,17 @@ class ApiTest {
     }
 
     @Test
+    void listsEveryLaptopAndTicket() throws Exception {
+        mvc.perform(get("/api/laptops"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.laptops", hasSize(6)))
+                .andExpect(jsonPath("$.laptops[0].assetTag").value("LT-1042"));
+        mvc.perform(get("/api/tickets"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.tickets", hasSize(6)));
+    }
+
+    @Test
     void laptopLookupFindsTheCustomerAgreementAndTickets() throws Exception {
         mvc.perform(get("/api/laptops/LT-1042"))
                 .andExpect(status().isOk())

@@ -46,6 +46,8 @@ class MariaDbRepositoryTest {
             assertEquals("Matti Virtanen", lookup.customer().name());
             assertEquals("Nordic IT Oy", lookup.customer().company());
             assertEquals("TK-1001", lookup.tickets().get(0).ticketNumber());
+            assertEquals(1, repository.laptops().size());
+            assertEquals(3, repository.tickets().size());
             assertEquals(2, repository.guide("after-hours-support").version());
             assertTrue(repository.guide("after-hours-support").markdown().contains("Emergency support procedure"));
             assertEquals(0, repository.searchGuides("Provide your laptop asset tag").size());

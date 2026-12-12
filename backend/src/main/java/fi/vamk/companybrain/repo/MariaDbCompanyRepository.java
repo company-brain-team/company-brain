@@ -84,6 +84,22 @@ public class MariaDbCompanyRepository implements CompanyRepository {
     }
 
     @Override
+    public List<Laptop> laptops() {
+        String sql = "SELECT id, asset_tag, customer_id, model, serial_number FROM laptops ORDER BY asset_tag";
+        List<Laptop> found = new ArrayList<>();
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet rows = statement.executeQuery()) {
+            while (rows.next()) {
+                found.add(readLaptop(rows));
+            }
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Database query failed", exception);
+        }
+        return found;
+    }
+
+    @Override
     public LaptopLookup laptop(String assetTag) {
         Laptop laptop = findLaptop(assetTag);
         Customer customer = findCustomer(laptop.customerId());
@@ -99,6 +115,23 @@ public class MariaDbCompanyRepository implements CompanyRepository {
     public List<Ticket> ticketsForAsset(String assetTag) {
         Laptop laptop = findLaptop(assetTag);
         return ticketsOfLaptop(laptop.id());
+    }
+
+    @Override
+    public List<Ticket> tickets() {
+        String sql = "SELECT id, ticket_number, customer_id, laptop_id, title, status, description "
+                + "FROM tickets ORDER BY id DESC";
+        List<Ticket> found = new ArrayList<>();
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet rows = statement.executeQuery()) {
+            while (rows.next()) {
+                found.add(readTicket(rows));
+            }
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Database query failed", exception);
+        }
+        return found;
     }
 
     @Override

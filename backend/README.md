@@ -1,6 +1,6 @@
 # Company Brain API
 
-Java backend for person 3. Version 0.2 is read-only and uses the same customers, laptops, tickets, guides and agreement PDFs as the database branch seed.
+Java backend for person 3. Version 0.3 is read-only and uses the same customers, laptops, tickets, guides and agreement PDFs as the database branch seed.
 
 The classes are ordinary Java. `ApiController` receives the request. `SampleCompanyRepository` walks the lists with a `for` loop. `MariaDbCompanyRepository` runs one SQL query per method and reads the rows with `while (rows.next())`. A record such as `Customer` is only the fields of one row.
 
@@ -34,8 +34,10 @@ mvn test
 | --- | --- |
 | Customer search | `GET /api/customers?q=nordic` |
 | Customer details | `GET /api/customers/1` |
+| All laptops | `GET /api/laptops` |
 | Laptop lookup | `GET /api/laptops/LT-1042` |
 | Laptop tickets | `GET /api/laptops/LT-1042/tickets` |
+| All tickets | `GET /api/tickets` |
 | One ticket | `GET /api/tickets/TK-1001` |
 | Agreement | `GET /api/agreements/1` |
 | Agreement PDF | `GET /api/agreements/1/file` |

@@ -1,10 +1,10 @@
 openapi: 3.0.3
 info:
   title: Company Brain API
-  version: 0.2.0
+  version: 0.3.0
   description: |
-    Read-only API for the support client. Version 0.2 serves the same
-    routes. JSON fields are camelCase. A missing record returns 404 and
+    Read-only API for the support client. Version 0.3 adds the full
+    laptop and ticket lists. JSON fields are camelCase. A missing record returns 404 and
     `{"error":"not_found","message":"..."}`. Search with no hits returns 200
     and an empty list.
 
@@ -48,6 +48,12 @@ paths:
           description: Customer details
         "404":
           description: No such customer
+  /api/laptops:
+    get:
+      summary: All laptops
+      responses:
+        "200":
+          description: Laptop list, ordered by asset tag in the database
   /api/laptops/{assetTag}:
     get:
       summary: Laptop, owner, agreements and tickets
@@ -77,6 +83,12 @@ paths:
           description: Tickets, newest id first
         "404":
           description: No such laptop
+  /api/tickets:
+    get:
+      summary: All tickets, newest id first
+      responses:
+        "200":
+          description: Ticket list
   /api/tickets/{ticketNumber}:
     get:
       summary: One ticket

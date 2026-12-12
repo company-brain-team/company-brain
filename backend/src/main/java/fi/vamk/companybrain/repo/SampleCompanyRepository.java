@@ -108,6 +108,11 @@ public class SampleCompanyRepository implements CompanyRepository {
     }
 
     @Override
+    public List<Laptop> laptops() {
+        return new ArrayList<>(laptops);
+    }
+
+    @Override
     public LaptopLookup laptop(String assetTag) {
         Laptop laptop = findLaptop(assetTag);
         return new LaptopLookup(
@@ -122,6 +127,13 @@ public class SampleCompanyRepository implements CompanyRepository {
     public List<Ticket> ticketsForAsset(String assetTag) {
         Laptop laptop = findLaptop(assetTag);
         return ticketsForLaptop(laptop.id());
+    }
+
+    @Override
+    public List<Ticket> tickets() {
+        List<Ticket> copy = new ArrayList<>(tickets);
+        sortTicketsNewestFirst(copy);
+        return copy;
     }
 
     @Override

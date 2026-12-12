@@ -7,6 +7,7 @@ import fi.vamk.companybrain.model.Customer;
 import fi.vamk.companybrain.model.CustomerDetails;
 import fi.vamk.companybrain.model.GuideDocument;
 import fi.vamk.companybrain.model.GuideSummary;
+import fi.vamk.companybrain.model.Laptop;
 import fi.vamk.companybrain.model.LaptopLookup;
 import fi.vamk.companybrain.model.Ticket;
 
@@ -16,9 +17,13 @@ public interface CompanyRepository {
 
     CustomerDetails customer(int id);
 
+    List<Laptop> laptops();
+
     LaptopLookup laptop(String assetTag);
 
     List<Ticket> ticketsForAsset(String assetTag);
+
+    List<Ticket> tickets();
 
     Ticket ticket(String ticketNumber);
 

@@ -15,6 +15,7 @@ import fi.vamk.companybrain.model.Customer;
 import fi.vamk.companybrain.model.CustomerDetails;
 import fi.vamk.companybrain.model.GuideDocument;
 import fi.vamk.companybrain.model.GuideSummary;
+import fi.vamk.companybrain.model.Laptop;
 import fi.vamk.companybrain.model.LaptopLookup;
 import fi.vamk.companybrain.model.Ticket;
 import fi.vamk.companybrain.repo.AgreementFile;
@@ -45,6 +46,11 @@ public class ApiController {
         return repository.customer(id);
     }
 
+    @GetMapping("/api/laptops")
+    public Map<String, List<Laptop>> laptops() {
+        return Map.of("laptops", repository.laptops());
+    }
+
     @GetMapping("/api/laptops/{assetTag}")
     public LaptopLookup laptop(@PathVariable String assetTag) {
         return repository.laptop(assetTag);
@@ -53,6 +59,11 @@ public class ApiController {
     @GetMapping("/api/laptops/{assetTag}/tickets")
     public Map<String, Object> laptopTickets(@PathVariable String assetTag) {
         return Map.of("assetTag", assetTag, "tickets", repository.ticketsForAsset(assetTag));
+    }
+
+    @GetMapping("/api/tickets")
+    public Map<String, List<Ticket>> tickets() {
+        return Map.of("tickets", repository.tickets());
     }
 
     @GetMapping("/api/tickets/{ticketNumber}")

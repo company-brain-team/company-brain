@@ -13,7 +13,7 @@
 
     <groupId>fi.vamk</groupId>
     <artifactId>company-brain-api</artifactId>
-    <version>0.2.0</version>
+    <version>0.3.0</version>
     <name>company-brain-api</name>
     <description>Company Brain backend API</description>
 
