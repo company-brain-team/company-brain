@@ -2,64 +2,55 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Main support agreement view layout -->
-    <Grid>
+	<!-- Main support agreement view layout -->
+	<Grid>
 
-        <!-- Define rows for header and agreement table -->
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
 
-        <!-- Page header -->
-        <StackPanel Grid.Row="0">
+		<!-- Page header -->
+		<StackPanel Grid.Row="0">
 
-            <TextBlock Text="Support Agreements"
+			<TextBlock Text="Support Agreements"
                        FontSize="28"
                        FontWeight="Bold"
                        Foreground="#1E293B"/>
 
-            <TextBlock Text="View customer support agreements"
+			<TextBlock Text="Double-click an agreement to open its PDF document"
                        Foreground="#64748B"
                        Margin="0,5,0,20"/>
 
-        </StackPanel>
+		</StackPanel>
 
-        <!-- Table displaying customer support agreements -->
-        <DataGrid x:Name="AgreementsDataGrid"
+		<!-- Support agreement table -->
+		<DataGrid x:Name="AgreementsDataGrid"
                   Grid.Row="1"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   CanUserAddRows="False"
-                  Background="White">
+                  Background="White"
+                  MouseDoubleClick="AgreementsDataGrid_MouseDoubleClick">
 
-            <!-- Define support agreement table columns -->
-            <DataGrid.Columns>
+			<DataGrid.Columns>
 
-                <!-- Unique support agreement identifier -->
-                <DataGridTextColumn Header="Agreement ID"
-                                    Binding="{Binding AgreementId}"
+				<DataGridTextColumn Header="Agreement ID"
+                                    Binding="{Binding Id}"
                                     Width="*"/>
 
-                <!-- Customer associated with the agreement -->
-                <DataGridTextColumn Header="Customer"
-                                    Binding="{Binding CustomerName}"
+				<DataGridTextColumn Header="Customer ID"
+                                    Binding="{Binding CustomerId}"
                                     Width="*"/>
 
-                <!-- Customer support service level -->
-                <DataGridTextColumn Header="Support Level"
-                                    Binding="{Binding SupportLevel}"
-                                    Width="*"/>
+				<DataGridTextColumn Header="Filename"
+                                    Binding="{Binding Filename}"
+                                    Width="3*"/>
 
-                <!-- Indicates whether a loan laptop is included -->
-                <DataGridCheckBoxColumn Header="Loan Laptop"
-                                        Binding="{Binding LoanLaptopIncluded}"
-                                        Width="*"/>
+			</DataGrid.Columns>
 
-            </DataGrid.Columns>
+		</DataGrid>
 
-        </DataGrid>
-
-    </Grid>
+	</Grid>
 
 </UserControl>
