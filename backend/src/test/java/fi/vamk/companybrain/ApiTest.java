@@ -55,6 +55,14 @@ class ApiTest {
     }
 
     @Test
+    void rejectsALaptopTagWithTheWrongShape() throws Exception {
+        mvc.perform(get("/api/laptops/hello"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("invalid_input"))
+                .andExpect(jsonPath("$.message").value("Asset tag must start with LT-"));
+    }
+
+    @Test
     void unknownLaptopIs404() throws Exception {
         mvc.perform(get("/api/laptops/LT-9999"))
                 .andExpect(status().isNotFound())

@@ -53,6 +53,9 @@ public class ApiController {
 
     @GetMapping("/api/laptops/{assetTag}")
     public LaptopLookup laptop(@PathVariable String assetTag) {
+        if (!assetTag.startsWith("LT-")) {
+            throw new BadRequestException("Asset tag must start with LT-");
+        }
         return repository.laptop(assetTag);
     }
 
@@ -68,6 +71,9 @@ public class ApiController {
 
     @GetMapping("/api/tickets/{ticketNumber}")
     public Ticket ticket(@PathVariable String ticketNumber) {
+        if (!ticketNumber.startsWith("TK-")) {
+            throw new BadRequestException("Ticket number must start with TK-");
+        }
         return repository.ticket(ticketNumber);
     }
 
