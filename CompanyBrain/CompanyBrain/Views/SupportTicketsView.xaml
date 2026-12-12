@@ -2,69 +2,150 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Main support ticket view layout -->
-    <Grid>
+	<!-- Main support ticket view layout -->
+	<Grid>
 
-        <!-- Define rows for header and ticket table -->
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
 
-        <!-- Page header -->
-        <StackPanel Grid.Row="0">
+		<!-- Page header -->
+		<StackPanel Grid.Row="0">
 
-            <TextBlock Text="Support Tickets"
+			<TextBlock Text="Support Tickets"
                        FontSize="28"
                        FontWeight="Bold"
                        Foreground="#1E293B"/>
 
-            <TextBlock Text="View customer and device support history"
+			<TextBlock Text="View customer and device support history"
                        Foreground="#64748B"
                        Margin="0,5,0,20"/>
 
-        </StackPanel>
+		</StackPanel>
 
-        <!-- Table displaying previous support tickets -->
-        <DataGrid x:Name="TicketsDataGrid"
-                  Grid.Row="1"
+		<!-- Search and status filters -->
+		<Grid Grid.Row="1" Margin="0,0,0,15">
+
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="*"/>
+				<ColumnDefinition Width="Auto"/>
+				<ColumnDefinition Width="Auto"/>
+			</Grid.ColumnDefinitions>
+
+			<TextBox x:Name="SearchTextBox"
+                     Grid.Column="0"
+                     Height="35"
+                     Padding="8"
+                     VerticalContentAlignment="Center"
+                     TextChanged="SearchTextBox_TextChanged"
+                     ToolTip="Search by ticket number, title or description"/>
+
+			<ComboBox x:Name="StatusComboBox"
+                      Grid.Column="1"
+                      Width="140"
+                      Height="35"
+                      Margin="10,0,0,0"
+                      VerticalContentAlignment="Center"
+                      SelectionChanged="StatusComboBox_SelectionChanged"/>
+
+			<Button x:Name="RefreshButton"
+                    Grid.Column="2"
+                    Content="Refresh"
+                    Width="90"
+                    Height="35"
+                    Margin="10,0,0,0"
+                    Click="RefreshButton_Click"/>
+
+		</Grid>
+
+		<!-- Support ticket table -->
+		<DataGrid x:Name="TicketsDataGrid"
+                  Grid.Row="2"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   CanUserAddRows="False"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
                   Background="White">
 
-            <!-- Define support ticket table columns -->
-            <DataGrid.Columns>
+			<DataGrid.Columns>
 
-                <!-- Unique support ticket identifier -->
-                <DataGridTextColumn Header="Ticket ID"
-                                    Binding="{Binding TicketId}"
+				<DataGridTextColumn Header="Ticket ID"
+                                    Binding="{Binding TicketNumber}"
                                     Width="*"/>
 
-                <!-- Customer associated with the ticket -->
-                <DataGridTextColumn Header="Customer"
-                                    Binding="{Binding CustomerName}"
+				<DataGridTextColumn Header="Customer ID"
+                                    Binding="{Binding CustomerId}"
                                     Width="*"/>
 
-                <!-- Device associated with the ticket -->
-                <DataGridTextColumn Header="Device ID"
-                                    Binding="{Binding DeviceId}"
+				<DataGridTextColumn Header="Laptop ID"
+                                    Binding="{Binding LaptopId}"
                                     Width="*"/>
 
-                <!-- Short description of the reported issue -->
-                <DataGridTextColumn Header="Subject"
-                                    Binding="{Binding Subject}"
+				<DataGridTextColumn Header="Title"
+                                    Binding="{Binding Title}"
                                     Width="2*"/>
 
-                <!-- Current status of the support ticket -->
-                <DataGridTextColumn Header="Status"
+				<DataGridTextColumn Header="Status"
                                     Binding="{Binding Status}"
                                     Width="*"/>
 
-            </DataGrid.Columns>
+			</DataGrid.Columns>
 
-        </DataGrid>
+		</DataGrid>
 
-    </Grid>
+		<!-- Selected ticket details -->
+		<Border Grid.Row="3"
+                Background="#F8FAFC"
+                BorderBrush="#E2E8F0"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="15"
+                Margin="0,15,0,0"
+                DataContext="{Binding SelectedItem, ElementName=TicketsDataGrid}">
+
+			<StackPanel>
+
+				<TextBlock Text="Ticket Details"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="#1E293B"
+                           Margin="0,0,0,10"/>
+
+				<TextBlock Text="{Binding TicketNumber}"
+                           FontWeight="Bold"
+                           Foreground="#2563EB"/>
+
+				<TextBlock Text="{Binding Title}"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           TextWrapping="Wrap"
+                           Margin="0,5,0,5"/>
+
+				<TextBlock Text="{Binding Status}"
+                           Foreground="#64748B"
+                           Margin="0,0,0,10"/>
+
+				<TextBlock Text="Description"
+                           FontWeight="Bold"
+                           Margin="0,0,0,5"/>
+
+				<ScrollViewer MaxHeight="150"
+                              VerticalScrollBarVisibility="Auto">
+
+					<TextBlock Text="{Binding Description}"
+                               TextWrapping="Wrap"
+                               Foreground="#334155"/>
+
+				</ScrollViewer>
+
+			</StackPanel>
+
+		</Border>
+
+	</Grid>
 
 </UserControl>
