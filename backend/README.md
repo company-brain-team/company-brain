@@ -44,6 +44,22 @@ An unknown laptop, customer, ticket, agreement or guide returns `404`. A search 
 
 The contract is `src/main/resources/static/openapi.yaml`. It is also served at `/openapi.yaml`.
 
+## MariaDB
+
+The `sample` profile is the default, so the API runs without the school network. The `mariadb` profile reads the database from person 2. The routes stay the same. The password is not stored in git.
+
+```powershell
+$env:SPRING_PROFILES_ACTIVE = "mariadb"
+$env:DB_HOST = "10.0.3.127"
+$env:DB_PORT = "3306"
+$env:DB_NAME = "school_project"
+$env:DB_USER = "backend_user"
+$env:DB_PASSWORD = "the password shared for backend_user"
+mvn spring-boot:run
+```
+
+Those host values are already the defaults. Only `DB_PASSWORD` has to be set. The account is read-only. Guide search uses the current version, which is what the import tool marks with `current_version_id`.
+
 ## Not in this version
 
-MariaDB, login, creating tickets, and the systemd service. The database branch already documents the read-only account on `10.0.3.127`. The next slice connects this API to that database without changing these routes.
+Login, creating tickets, and the systemd service on LXC 2.
