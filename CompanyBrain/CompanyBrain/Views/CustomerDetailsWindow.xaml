@@ -75,7 +75,8 @@
                 <DataGrid ItemsSource="{Binding Agreements}"
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
-                          CanUserAddRows="False">
+                          CanUserAddRows="False"
+						  MouseDoubleClick="AgreementsDataGrid_MouseDoubleClick">
 
                     <DataGrid.Columns>
 
