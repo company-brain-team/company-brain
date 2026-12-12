@@ -8,6 +8,10 @@ The classes are ordinary Java. `ApiController` receives the request. `SampleComp
 
 ## Run
 
+From the repository root, `docker compose up --build` starts MariaDB, loads the seed, and serves this API at http://localhost:8090. The local password is `local-demo`.
+
+To run only the sample lists, without MariaDB:
+
 ```powershell
 cd backend
 mvn spring-boot:run

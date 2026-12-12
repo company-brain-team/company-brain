@@ -1,0 +1,44 @@
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_ROOT_PASSWORD: local-demo
+      MARIADB_DATABASE: school_project
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  importer:
+    image: node:22-alpine
+    working_dir: /work
+    volumes:
+      - ./database:/work
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: local-demo
+      DB_NAME: school_project
+    command: sh -c "npm ci && node imports/import_data.js"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: ./backend
+    ports:
+      - "8090:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: mariadb
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: school_project
+      DB_USER: backend_user
+      DB_PASSWORD: local-demo
+    depends_on:
+      importer:
+        condition: service_completed_successfully

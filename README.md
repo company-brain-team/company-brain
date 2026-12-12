@@ -8,7 +8,7 @@ Three parts live in this repository.
 | Backend API | `backend/` | Serhii |
 | Database | `database/` | Jere |
 
-The client talks only to the API at `http://localhost:8090/`. The API reads MariaDB. The database password for this local run is `local-demo`. It is not the school password.
+The infrastructure containers and Nginx are not in this repository yet. The client talks only to the API at `http://localhost:8090/`. The API reads MariaDB. The database password for this local run is `local-demo`. It is not the school password.
 
 ```powershell
 docker compose up --build
