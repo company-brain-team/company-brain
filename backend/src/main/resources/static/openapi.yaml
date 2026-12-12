@@ -1,0 +1,154 @@
+openapi: 3.0.3
+info:
+  title: Company Brain API
+  version: 0.1.0
+  description: |
+    Read-only API for the support client. Version 0.1 serves the sample
+    records. JSON fields are camelCase. A missing record returns 404 and
+    `{"error":"not_found","message":"..."}`. Search with no hits returns 200
+    and an empty list.
+
+    Guide routes return the current version only. For after-hours support
+    that is version 2. Older Markdown files stay in the data set and are not
+    returned.
+servers:
+  - url: http://localhost:8090
+paths:
+  /api/health:
+    get:
+      summary: Process is running
+      responses:
+        "200":
+          description: OK
+  /api/customers:
+    get:
+      summary: Search customers by name, email, phone, company or id
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+            maxLength: 200
+      responses:
+        "200":
+          description: Matching customers
+        "400":
+          description: Query is too long
+  /api/customers/{id}:
+    get:
+      summary: Customer, laptops, agreements and tickets
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Customer details
+        "404":
+          description: No such customer
+  /api/laptops/{assetTag}:
+    get:
+      summary: Laptop, owner, agreements and tickets
+      parameters:
+        - name: assetTag
+          in: path
+          required: true
+          schema:
+            type: string
+            example: LT-1042
+      responses:
+        "200":
+          description: Laptop lookup
+        "404":
+          description: No such laptop
+  /api/laptops/{assetTag}/tickets:
+    get:
+      summary: Tickets for one laptop
+      parameters:
+        - name: assetTag
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Tickets, newest id first
+        "404":
+          description: No such laptop
+  /api/tickets/{ticketNumber}:
+    get:
+      summary: One ticket
+      parameters:
+        - name: ticketNumber
+          in: path
+          required: true
+          schema:
+            type: string
+            example: TK-1001
+      responses:
+        "200":
+          description: Ticket
+        "404":
+          description: No such ticket
+  /api/agreements/{id}:
+    get:
+      summary: Agreement metadata
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Agreement
+        "404":
+          description: No such agreement
+  /api/agreements/{id}/file:
+    get:
+      summary: Agreement PDF
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: PDF bytes
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        "404":
+          description: No such agreement
+  /api/guides:
+    get:
+      summary: Search the current guide version
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+            maxLength: 200
+      responses:
+        "200":
+          description: Matching current guides
+  /api/guides/{slug}:
+    get:
+      summary: Current guide Markdown
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+            example: after-hours-support
+      responses:
+        "200":
+          description: Guide
+        "404":
+          description: No such guide
