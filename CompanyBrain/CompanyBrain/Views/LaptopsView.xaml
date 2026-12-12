@@ -5,11 +5,12 @@
     <!-- Main laptop view layout -->
     <Grid>
 
-        <!-- Define rows for header, search and results -->
+        <!-- Define rows for header, search, results and instructions -->
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Page header -->
@@ -21,64 +22,120 @@
                        Foreground="#1E293B"/>
 
             <TextBlock Text="Search laptops by device ID"
+                       FontSize="15"
                        Foreground="#64748B"
-                       Margin="0,5,0,20"/>
+                       Margin="0,5,0,15"/>
 
         </StackPanel>
 
         <!-- Laptop search section -->
-        <Grid Grid.Row="1" Margin="0,0,0,20">
+        <Grid Grid.Row="1" Margin="0,0,0,15">
 
-            <!-- Separate columns for search input and button -->
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="110"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Input field for laptop device ID -->
+            <!-- Laptop search input -->
             <TextBox x:Name="LaptopSearchBox"
-                     Height="40"
-                     Padding="10"
-                     VerticalContentAlignment="Center"/>
+                     Height="38"
+                     FontSize="15"
+                     Padding="10,5"
+                     VerticalContentAlignment="Center"
+                     BorderBrush="#CBD5E1"
+                     BorderThickness="1"
+                     ToolTip="Search by device ID, for example LT-1042"
+                     KeyDown="LaptopSearchBox_KeyDown"/>
 
-            <!-- Button for executing the laptop search -->
-            <Button Grid.Column="1"
+            <!-- Search button -->
+            <Button x:Name="LaptopSearchButton"
+                    Grid.Column="1"
                     Content="Search"
+                    Height="38"
                     Margin="10,0,0,0"
                     Background="#2563EB"
-                    Foreground="White"/>
+                    Foreground="White"
+                    Click="SearchButton_Click"/>
 
         </Grid>
 
-        <!-- Table displaying laptop search results -->
+        <!-- Laptop search results -->
         <DataGrid x:Name="LaptopsDataGrid"
                   Grid.Row="2"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   CanUserAddRows="False"
-                  Background="White">
+                  Background="White"
+                  BorderBrush="#CBD5E1"
+                  BorderThickness="1"
+                  RowBackground="White"
+                  AlternatingRowBackground="#F1F5F9"
+                  AlternationCount="2"
+                  RowHeight="36"
+                  ColumnHeaderHeight="38"
+                  GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="#E2E8F0"
+                  HeadersVisibility="Column"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  MouseDoubleClick="LaptopsDataGrid_MouseDoubleClick">
 
-            <!-- Define laptop table columns -->
+            <!-- Column header styling -->
+            <DataGrid.ColumnHeaderStyle>
+
+                <Style TargetType="DataGridColumnHeader">
+
+                    <Setter Property="Background"
+                            Value="#E2E8F0"/>
+
+                    <Setter Property="Foreground"
+                            Value="#1E293B"/>
+
+                    <Setter Property="FontWeight"
+                            Value="SemiBold"/>
+
+                    <Setter Property="Padding"
+                            Value="10,5"/>
+
+                    <Setter Property="BorderThickness"
+                            Value="0,0,0,1"/>
+
+                    <Setter Property="BorderBrush"
+                            Value="#CBD5E1"/>
+
+                </Style>
+
+            </DataGrid.ColumnHeaderStyle>
+
+            <!-- Laptop table columns -->
             <DataGrid.Columns>
 
-                <!-- Unique device identifier -->
                 <DataGridTextColumn Header="Device ID"
-                                    Binding="{Binding DeviceId}"
+                                    Binding="{Binding AssetTag}"
                                     Width="*"/>
 
-                <!-- Laptop model -->
                 <DataGridTextColumn Header="Model"
                                     Binding="{Binding Model}"
-                                    Width="*"/>
-
-                <!-- Customer associated with the laptop -->
-                <DataGridTextColumn Header="Customer"
-                                    Binding="{Binding CustomerName}"
                                     Width="2*"/>
+
+                <DataGridTextColumn Header="Serial Number"
+                                    Binding="{Binding SerialNumber}"
+                                    Width="1.5*"/>
+
+                <DataGridTextColumn Header="Customer ID"
+                                    Binding="{Binding CustomerId}"
+                                    Width="*"/>
 
             </DataGrid.Columns>
 
         </DataGrid>
+
+        <!-- Instructions for opening laptop details -->
+        <TextBlock Grid.Row="3"
+                   Text="Double-click a laptop to view laptop details."
+                   FontSize="12"
+                   Foreground="#64748B"
+                   Margin="0,10,0,0"/>
 
     </Grid>
 

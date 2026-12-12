@@ -2,13 +2,57 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <UserControl.Resources>
+
+        <!-- Format ticket status without changing backend values -->
+        <Style x:Key="TicketStatusStyle"
+               TargetType="TextBlock">
+
+            <Setter Property="Text"
+                    Value="{Binding Status}"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+            <Setter Property="Foreground"
+                    Value="#64748B"/>
+
+            <Style.Triggers>
+
+                <DataTrigger Binding="{Binding Status}" Value="open">
+                    <Setter Property="Text" Value="Open"/>
+                    <Setter Property="Foreground" Value="#2563EB"/>
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding Status}" Value="in_progress">
+                    <Setter Property="Text" Value="In Progress"/>
+                    <Setter Property="Foreground" Value="#D97706"/>
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding Status}" Value="resolved">
+                    <Setter Property="Text" Value="Resolved"/>
+                    <Setter Property="Foreground" Value="#16A34A"/>
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding Status}" Value="closed">
+                    <Setter Property="Text" Value="Closed"/>
+                    <Setter Property="Foreground" Value="#64748B"/>
+                </DataTrigger>
+
+            </Style.Triggers>
+
+        </Style>
+
+    </UserControl.Resources>
+
     <!-- Main support ticket view layout -->
     <Grid>
 
-        <!-- Define rows for header and ticket table -->
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Page header -->
@@ -20,50 +64,257 @@
                        Foreground="#1E293B"/>
 
             <TextBlock Text="View customer and device support history"
+                       FontSize="15"
                        Foreground="#64748B"
-                       Margin="0,5,0,20"/>
+                       Margin="0,5,0,15"/>
 
         </StackPanel>
 
-        <!-- Table displaying previous support tickets -->
+        <!-- Search and status filters -->
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Ticket search input -->
+            <TextBox x:Name="SearchTextBox"
+                     Grid.Column="0"
+                     Height="38"
+                     FontSize="15"
+                     Padding="10,5"
+                     VerticalContentAlignment="Center"
+                     BorderBrush="#CBD5E1"
+                     BorderThickness="1"
+                     TextChanged="SearchTextBox_TextChanged"
+                     ToolTip="Search by ticket number, title or description"/>
+
+            <!-- Ticket status filter -->
+            <ComboBox x:Name="StatusComboBox"
+                      Grid.Column="1"
+                      Width="140"
+                      Height="38"
+                      FontSize="14"
+                      Padding="8,5"
+                      Margin="10,0,0,0"
+                      VerticalContentAlignment="Center"
+                      ToolTip="Filter tickets by status"
+                      SelectionChanged="StatusComboBox_SelectionChanged"/>
+
+            <!-- Refresh ticket data -->
+            <Button x:Name="RefreshButton"
+                    Grid.Column="2"
+                    Content="Refresh"
+                    Width="100"
+                    Height="38"
+                    Margin="10,0,0,0"
+                    Background="#2563EB"
+                    Foreground="White"
+                    Click="RefreshButton_Click"/>
+
+        </Grid>
+
+        <!-- Support ticket table -->
         <DataGrid x:Name="TicketsDataGrid"
-                  Grid.Row="1"
+                  Grid.Row="2"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   CanUserAddRows="False"
-                  Background="White">
+                  Background="White"
+                  BorderBrush="#CBD5E1"
+                  BorderThickness="1"
+                  RowBackground="White"
+                  AlternatingRowBackground="#F1F5F9"
+                  AlternationCount="2"
+                  RowHeight="36"
+                  ColumnHeaderHeight="38"
+                  GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="#E2E8F0"
+                  HeadersVisibility="Column"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow">
 
-            <!-- Define support ticket table columns -->
+            <!-- Column header styling -->
+            <DataGrid.ColumnHeaderStyle>
+
+                <Style TargetType="DataGridColumnHeader">
+
+                    <Setter Property="Background"
+                            Value="#E2E8F0"/>
+
+                    <Setter Property="Foreground"
+                            Value="#1E293B"/>
+
+                    <Setter Property="FontWeight"
+                            Value="SemiBold"/>
+
+                    <Setter Property="Padding"
+                            Value="10,5"/>
+
+                    <Setter Property="BorderThickness"
+                            Value="0,0,0,1"/>
+
+                    <Setter Property="BorderBrush"
+                            Value="#CBD5E1"/>
+
+                </Style>
+
+            </DataGrid.ColumnHeaderStyle>
+
+            <!-- Support ticket columns -->
             <DataGrid.Columns>
 
-                <!-- Unique support ticket identifier -->
                 <DataGridTextColumn Header="Ticket ID"
-                                    Binding="{Binding TicketId}"
+                                    Binding="{Binding TicketNumber}"
                                     Width="*"/>
 
-                <!-- Customer associated with the ticket -->
-                <DataGridTextColumn Header="Customer"
-                                    Binding="{Binding CustomerName}"
+                <DataGridTextColumn Header="Customer ID"
+                                    Binding="{Binding CustomerId}"
                                     Width="*"/>
 
-                <!-- Device associated with the ticket -->
-                <DataGridTextColumn Header="Device ID"
-                                    Binding="{Binding DeviceId}"
+                <DataGridTextColumn Header="Laptop ID"
+                                    Binding="{Binding LaptopId}"
                                     Width="*"/>
 
-                <!-- Short description of the reported issue -->
-                <DataGridTextColumn Header="Subject"
-                                    Binding="{Binding Subject}"
-                                    Width="2*"/>
+                <DataGridTextColumn Header="Title"
+                                    Binding="{Binding Title}"
+                                    Width="2.5*"/>
 
-                <!-- Current status of the support ticket -->
-                <DataGridTextColumn Header="Status"
-                                    Binding="{Binding Status}"
-                                    Width="*"/>
+                <!-- Formatted ticket status -->
+                <DataGridTemplateColumn Header="Status"
+                                        SortMemberPath="Status"
+                                        Width="1.5*">
+
+                    <DataGridTemplateColumn.CellTemplate>
+
+                        <DataTemplate>
+
+                            <TextBlock Style="{StaticResource TicketStatusStyle}"
+                                       VerticalAlignment="Center"
+                                       Margin="5,0"/>
+
+                        </DataTemplate>
+
+                    </DataGridTemplateColumn.CellTemplate>
+
+                </DataGridTemplateColumn>
 
             </DataGrid.Columns>
 
         </DataGrid>
+
+        <!-- Selected ticket details -->
+        <Border Grid.Row="3"
+                Background="#F8FAFC"
+                BorderBrush="#E2E8F0"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12"
+                Margin="0,15,0,0"
+                DataContext="{Binding SelectedItem, ElementName=TicketsDataGrid}">
+
+            <StackPanel>
+
+                <TextBlock Text="Ticket Details"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="#1E293B"
+                           Margin="0,0,0,10"/>
+
+                <!-- Instructions when no ticket is selected -->
+                <TextBlock Text="Select a ticket to view its details."
+                           Foreground="#64748B">
+
+                    <TextBlock.Style>
+
+                        <Style TargetType="TextBlock">
+
+                            <Setter Property="Visibility"
+                                    Value="Collapsed"/>
+
+                            <Style.Triggers>
+
+                                <DataTrigger Binding="{Binding SelectedItem, ElementName=TicketsDataGrid}"
+                                             Value="{x:Null}">
+
+                                    <Setter Property="Visibility"
+                                            Value="Visible"/>
+
+                                </DataTrigger>
+
+                            </Style.Triggers>
+
+                        </Style>
+
+                    </TextBlock.Style>
+
+                </TextBlock>
+
+                <!-- Display details only when a ticket is selected -->
+                <StackPanel>
+
+                    <StackPanel.Style>
+
+                        <Style TargetType="StackPanel">
+
+                            <Style.Triggers>
+
+                                <DataTrigger Binding="{Binding SelectedItem, ElementName=TicketsDataGrid}"
+                                             Value="{x:Null}">
+
+                                    <Setter Property="Visibility"
+                                            Value="Collapsed"/>
+
+                                </DataTrigger>
+
+                            </Style.Triggers>
+
+                        </Style>
+
+                    </StackPanel.Style>
+
+                    <!-- Ticket number and status -->
+                    <DockPanel Margin="0,0,0,5">
+
+                        <TextBlock Style="{StaticResource TicketStatusStyle}"
+                                   DockPanel.Dock="Right"/>
+
+                        <TextBlock Text="{Binding TicketNumber}"
+                                   FontWeight="Bold"
+                                   Foreground="#2563EB"/>
+
+                    </DockPanel>
+
+                    <!-- Ticket title -->
+                    <TextBlock Text="{Binding Title}"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="#1E293B"
+                               TextWrapping="Wrap"
+                               Margin="0,5,0,10"/>
+
+                    <!-- Ticket description -->
+                    <TextBlock Text="Description"
+                               FontWeight="Bold"
+                               Foreground="#1E293B"
+                               Margin="0,0,0,5"/>
+
+                    <ScrollViewer MaxHeight="120"
+                                  VerticalScrollBarVisibility="Auto">
+
+                        <TextBlock Text="{Binding Description}"
+                                   TextWrapping="Wrap"
+                                   Foreground="#334155"/>
+
+                    </ScrollViewer>
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </Border>
 
     </Grid>
 
