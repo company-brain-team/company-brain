@@ -1,0 +1,17 @@
+[Unit]
+Description=Company Brain API
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/company-brain
+ExecStart=/usr/bin/java -jar /opt/company-brain/company-brain-api.jar
+Environment=SPRING_PROFILES_ACTIVE=mariadb
+Environment=DB_HOST=10.0.3.127
+Environment=DB_PORT=3306
+Environment=DB_NAME=school_project
+Environment=DB_USER=backend_user
+EnvironmentFile=/etc/company-brain/api.env
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

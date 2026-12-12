@@ -64,6 +64,10 @@ mvn spring-boot:run
 
 Those host values are already the defaults. Only `DB_PASSWORD` has to be set. The account is read-only. Guide search uses the current version. In the database that is the row pointed to by `current_version_id`. In the sample files, `after-hours-support_v2.md` replaces version 1 because the number 2 is higher.
 
+## On the server
+
+`deploy/company-brain-api.service` is the systemd unit for LXC 2. The password stays in `/etc/company-brain/api.env` as one line, `DB_PASSWORD=...`, and that file is not part of git.
+
 ## Not in this version
 
-Login, creating tickets, and the systemd service on LXC 2.
+Login and creating tickets.
