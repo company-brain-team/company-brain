@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using CompanyBrain.Services;
+using CompanyBrain.Models;
 
 namespace CompanyBrain.Views
 {
@@ -74,6 +75,50 @@ namespace CompanyBrain.Views
             {
                 CustomerSearchButton.IsEnabled = true;
                 CustomerSearchButton.Content = "Search";
+            }
+        }
+
+        // Open customer details when a customer is double-clicked
+        private async void CustomersDataGrid_MouseDoubleClick(
+            object sender, MouseButtonEventArgs e)
+        {
+            if (CustomersDataGrid.SelectedItem is not Customer customer)
+                return;
+
+            if (ItemsControl.ContainerFromElement(
+                CustomersDataGrid,
+                e.OriginalSource as DependencyObject) is not DataGridRow)
+                return;
+
+            if (!CustomersDataGrid.IsEnabled)
+                return;
+
+            try
+            {
+                CustomersDataGrid.IsEnabled = false;
+
+                // Retrieve customer details from the backend
+                var details = await _apiService.GetCustomerAsync(customer.Id);
+
+                // Open the customer details window
+                var detailsWindow = new CustomerDetailsWindow(details)
+                {
+                    Owner = Window.GetWindow(this)
+                };
+
+                detailsWindow.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Unable to load customer details.\n\n{ex.Message}",
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            finally
+            {
+                CustomersDataGrid.IsEnabled = true;
             }
         }
     }

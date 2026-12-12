@@ -11,7 +11,7 @@ namespace CompanyBrain.Services
     {
         private static readonly HttpClient _client = new()
         {
-            BaseAddress = new Uri("http://localhost:8080/"),
+            BaseAddress = new Uri("http://localhost:8090/"),
             Timeout = TimeSpan.FromSeconds(15)
         };
 

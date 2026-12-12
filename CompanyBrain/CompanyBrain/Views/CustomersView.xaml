@@ -58,20 +58,31 @@
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   CanUserAddRows="False"
-                  Background="White">
+                  Background="White"
+                  MouseDoubleClick="CustomersDataGrid_MouseDoubleClick">
 
             <!-- Define customer table columns -->
             <DataGrid.Columns>
 
-                <!-- Unique customer identifier -->
                 <DataGridTextColumn Header="Customer ID"
-                                    Binding="{Binding CustomerId}"
-                                    Width="*"/>
+                        Binding="{Binding Id}"
+                        Width="*"/>
 
-                <!-- Customer organisation name -->
                 <DataGridTextColumn Header="Organisation"
-                                    Binding="{Binding OrganisationName}"
-                                    Width="2*"/>
+                        Binding="{Binding Company}"
+                        Width="2*"/>
+
+                <DataGridTextColumn Header="Contact Name"
+                        Binding="{Binding Name}"
+                        Width="2*"/>
+
+                <DataGridTextColumn Header="Email"
+                        Binding="{Binding Email}"
+                        Width="2*"/>
+
+                <DataGridTextColumn Header="Phone"
+                        Binding="{Binding Phone}"
+                        Width="1.5*"/>
 
             </DataGrid.Columns>
 

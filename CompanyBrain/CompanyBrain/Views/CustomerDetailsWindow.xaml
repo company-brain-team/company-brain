@@ -1,0 +1,132 @@
+<Window x:Class="CompanyBrain.Views.CustomerDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Customer Details"
+        Height="650"
+        Width="900"
+        MinHeight="450"
+        MinWidth="650"
+        WindowStartupLocation="CenterOwner"
+        Background="White">
+
+    <Grid Margin="25">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Customer information -->
+        <StackPanel Margin="0,0,0,25">
+
+            <TextBlock Text="{Binding Customer.Company}"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#1E293B"/>
+
+            <TextBlock Text="{Binding Customer.Id, StringFormat='Customer ID: {0}'}"
+                       Margin="0,10,0,0"/>
+
+            <TextBlock Text="{Binding Customer.Name, StringFormat='Contact: {0}'}"
+                       Margin="0,5,0,0"/>
+
+            <TextBlock Text="{Binding Customer.Email, StringFormat='Email: {0}'}"
+                       Margin="0,5,0,0"/>
+
+            <TextBlock Text="{Binding Customer.Phone, StringFormat='Phone: {0}'}"
+                       Margin="0,5,0,0"/>
+
+        </StackPanel>
+
+        <!-- Customer related information -->
+        <TabControl Grid.Row="1">
+
+            <!-- Customer laptops -->
+            <TabItem Header="Laptops">
+
+                <DataGrid ItemsSource="{Binding Laptops}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False">
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="Asset Tag"
+                                            Binding="{Binding AssetTag}"
+                                            Width="*"/>
+
+                        <DataGridTextColumn Header="Model"
+                                            Binding="{Binding Model}"
+                                            Width="2*"/>
+
+                        <DataGridTextColumn Header="Serial Number"
+                                            Binding="{Binding SerialNumber}"
+                                            Width="*"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+            </TabItem>
+
+            <!-- Customer support agreements -->
+            <TabItem Header="Support Agreements">
+
+                <DataGrid ItemsSource="{Binding Agreements}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False">
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="Agreement ID"
+                                            Binding="{Binding Id}"
+                                            Width="*"/>
+
+                        <DataGridTextColumn Header="Filename"
+                                            Binding="{Binding Filename}"
+                                            Width="3*"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+            </TabItem>
+
+            <!-- Customer support tickets -->
+            <TabItem Header="Support Tickets">
+
+                <DataGrid ItemsSource="{Binding Tickets}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False">
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="Ticket Number"
+                                            Binding="{Binding TicketNumber}"
+                                            Width="*"/>
+
+                        <DataGridTextColumn Header="Title"
+                                            Binding="{Binding Title}"
+                                            Width="2*"/>
+
+                        <DataGridTextColumn Header="Status"
+                                            Binding="{Binding Status}"
+                                            Width="*"/>
+
+                        <DataGridTextColumn Header="Description"
+                                            Binding="{Binding Description}"
+                                            Width="3*"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+            </TabItem>
+
+        </TabControl>
+
+    </Grid>
+
+</Window>
