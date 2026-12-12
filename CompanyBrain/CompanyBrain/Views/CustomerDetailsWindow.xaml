@@ -9,40 +9,220 @@
         WindowStartupLocation="CenterOwner"
         Background="White">
 
-    <Grid Margin="25">
+    <Window.Resources>
+
+        <!-- Shared data grid styling -->
+        <Style TargetType="DataGrid">
+
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F1F5F9"/>
+            <Setter Property="AlternationCount" Value="2"/>
+            <Setter Property="RowHeight" Value="36"/>
+            <Setter Property="ColumnHeaderHeight" Value="38"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#E2E8F0"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+
+        </Style>
+
+        <!-- Data grid column header styling -->
+        <Style TargetType="DataGridColumnHeader">
+
+            <Setter Property="Background" Value="#E2E8F0"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+
+        </Style>
+
+        <!-- Information label styling -->
+        <Style x:Key="InfoLabelStyle"
+               TargetType="TextBlock">
+
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="Margin" Value="0,10,0,3"/>
+
+        </Style>
+
+        <!-- Information value styling -->
+        <Style x:Key="InfoValueStyle"
+               TargetType="TextBlock">
+
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+
+        </Style>
+
+        <!-- Format ticket status without changing backend values -->
+        <Style x:Key="TicketStatusStyle"
+               TargetType="TextBlock">
+
+            <Setter Property="Text" Value="{Binding Status}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+
+            <Style.Triggers>
+
+                <DataTrigger Binding="{Binding Status}" Value="open">
+                    <Setter Property="Text" Value="Open"/>
+                    <Setter Property="Foreground" Value="#2563EB"/>
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding Status}" Value="in_progress">
+                    <Setter Property="Text" Value="In Progress"/>
+                    <Setter Property="Foreground" Value="#D97706"/>
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding Status}" Value="resolved">
+                    <Setter Property="Text" Value="Resolved"/>
+                    <Setter Property="Foreground" Value="#16A34A"/>
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding Status}" Value="closed">
+                    <Setter Property="Text" Value="Closed"/>
+                    <Setter Property="Foreground" Value="#64748B"/>
+                </DataTrigger>
+
+            </Style.Triggers>
+
+        </Style>
+
+    </Window.Resources>
+
+    <!-- Main customer details layout -->
+    <Grid Margin="20">
 
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto" MaxHeight="270"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Customer information -->
-        <StackPanel Margin="0,0,0,25">
+        <!-- Page header -->
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,15">
 
             <TextBlock Text="{Binding Customer.Company}"
                        FontSize="28"
                        FontWeight="Bold"
-                       Foreground="#1E293B"/>
+                       Foreground="#1E293B"
+                       TextWrapping="Wrap"/>
 
-            <TextBlock Text="{Binding Customer.Id, StringFormat='Customer ID: {0}'}"
-                       Margin="0,10,0,0"/>
-
-            <TextBlock Text="{Binding Customer.Name, StringFormat='Contact: {0}'}"
-                       Margin="0,5,0,0"/>
-
-            <TextBlock Text="{Binding Customer.Email, StringFormat='Email: {0}'}"
-                       Margin="0,5,0,0"/>
-
-            <TextBlock Text="{Binding Customer.Phone, StringFormat='Phone: {0}'}"
+            <TextBlock Text="Customer information and support history"
+                       FontSize="15"
+                       Foreground="#64748B"
                        Margin="0,5,0,0"/>
 
         </StackPanel>
 
+        <!-- Customer and contact information -->
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Margin="0,0,0,15">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Customer information card -->
+                <Border Grid.Column="0"
+                        Background="#F8FAFC"
+                        BorderBrush="#E2E8F0"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="15"
+                        Margin="0,0,5,0">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Customer Information"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="#1E293B"/>
+
+                        <TextBlock Text="Organisation"
+                                   Style="{StaticResource InfoLabelStyle}"/>
+
+                        <TextBlock Text="{Binding Customer.Company}"
+                                   Style="{StaticResource InfoValueStyle}"/>
+
+                        <TextBlock Text="Customer ID"
+                                   Style="{StaticResource InfoLabelStyle}"/>
+
+                        <TextBlock Text="{Binding Customer.Id}"
+                                   Style="{StaticResource InfoValueStyle}"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- Contact information card -->
+                <Border Grid.Column="1"
+                        Background="#F8FAFC"
+                        BorderBrush="#E2E8F0"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="15"
+                        Margin="5,0,0,0">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Contact Information"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="#1E293B"/>
+
+                        <TextBlock Text="Contact Name"
+                                   Style="{StaticResource InfoLabelStyle}"/>
+
+                        <TextBlock Text="{Binding Customer.Name}"
+                                   Style="{StaticResource InfoValueStyle}"/>
+
+                        <TextBlock Text="Email"
+                                   Style="{StaticResource InfoLabelStyle}"/>
+
+                        <TextBlock Text="{Binding Customer.Email}"
+                                   Style="{StaticResource InfoValueStyle}"/>
+
+                        <TextBlock Text="Phone"
+                                   Style="{StaticResource InfoLabelStyle}"/>
+
+                        <TextBlock Text="{Binding Customer.Phone}"
+                                   Style="{StaticResource InfoValueStyle}"/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+        </ScrollViewer>
+
         <!-- Customer related information -->
-        <TabControl Grid.Row="1">
+        <TabControl Grid.Row="2"
+                    Background="White"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="1"
+                    Padding="5"
+                    FontSize="14">
 
             <!-- Customer laptops -->
-            <TabItem Header="Laptops">
+            <TabItem Header="Laptops"
+                     Padding="15,8">
 
                 <DataGrid ItemsSource="{Binding Laptops}"
                           AutoGenerateColumns="False"
@@ -51,7 +231,7 @@
 
                     <DataGrid.Columns>
 
-                        <DataGridTextColumn Header="Asset Tag"
+                        <DataGridTextColumn Header="Device ID"
                                             Binding="{Binding AssetTag}"
                                             Width="*"/>
 
@@ -61,7 +241,7 @@
 
                         <DataGridTextColumn Header="Serial Number"
                                             Binding="{Binding SerialNumber}"
-                                            Width="*"/>
+                                            Width="1.5*"/>
 
                     </DataGrid.Columns>
 
@@ -70,55 +250,112 @@
             </TabItem>
 
             <!-- Customer support agreements -->
-            <TabItem Header="Support Agreements">
+            <TabItem Header="Support Agreements"
+                     Padding="15,8">
 
-                <DataGrid ItemsSource="{Binding Agreements}"
-                          AutoGenerateColumns="False"
-                          IsReadOnly="True"
-                          CanUserAddRows="False"
-						  MouseDoubleClick="AgreementsDataGrid_MouseDoubleClick">
+                <Grid>
 
-                    <DataGrid.Columns>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                        <DataGridTextColumn Header="Agreement ID"
-                                            Binding="{Binding Id}"
-                                            Width="*"/>
+                    <DataGrid Grid.Row="0"
+                              ItemsSource="{Binding Agreements}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              MouseDoubleClick="AgreementsDataGrid_MouseDoubleClick">
 
-                        <DataGridTextColumn Header="Filename"
-                                            Binding="{Binding Filename}"
-                                            Width="3*"/>
+                        <DataGrid.Columns>
 
-                    </DataGrid.Columns>
+                            <DataGridTextColumn Header="Agreement ID"
+                                                Binding="{Binding Id}"
+                                                Width="*"/>
 
-                </DataGrid>
+                            <DataGridTextColumn Header="Filename"
+                                                Binding="{Binding Filename}"
+                                                Width="3*"/>
+
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+
+                    <!-- Instructions for opening agreement PDFs -->
+                    <TextBlock Grid.Row="1"
+                               Text="Double-click an agreement to open its PDF document."
+                               FontSize="12"
+                               Foreground="#64748B"
+                               Margin="0,10,0,0"/>
+
+                </Grid>
 
             </TabItem>
 
             <!-- Customer support tickets -->
-            <TabItem Header="Support Tickets">
+            <TabItem Header="Support Tickets"
+                     Padding="15,8">
 
                 <DataGrid ItemsSource="{Binding Tickets}"
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
-                          CanUserAddRows="False">
+                          CanUserAddRows="False"
+                          RowHeight="NaN"
+                          MinRowHeight="36">
 
                     <DataGrid.Columns>
 
                         <DataGridTextColumn Header="Ticket Number"
                                             Binding="{Binding TicketNumber}"
-                                            Width="*"/>
+                                            Width="1.2*"/>
 
                         <DataGridTextColumn Header="Title"
                                             Binding="{Binding Title}"
                                             Width="2*"/>
 
-                        <DataGridTextColumn Header="Status"
-                                            Binding="{Binding Status}"
-                                            Width="*"/>
+                        <!-- Formatted ticket status -->
+                        <DataGridTemplateColumn Header="Status"
+                                                SortMemberPath="Status"
+                                                Width="1.3*">
 
+                            <DataGridTemplateColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <TextBlock
+                                        Style="{StaticResource TicketStatusStyle}"
+                                        VerticalAlignment="Center"
+                                        Margin="5,0"/>
+
+                                </DataTemplate>
+
+                            </DataGridTemplateColumn.CellTemplate>
+
+                        </DataGridTemplateColumn>
+
+                        <!-- Ticket description -->
                         <DataGridTextColumn Header="Description"
                                             Binding="{Binding Description}"
-                                            Width="3*"/>
+                                            Width="3*">
+
+                            <DataGridTextColumn.ElementStyle>
+
+                                <Style TargetType="TextBlock">
+
+                                    <Setter Property="TextWrapping"
+                                            Value="Wrap"/>
+
+                                    <Setter Property="Padding"
+                                            Value="5,8"/>
+
+                                    <Setter Property="VerticalAlignment"
+                                            Value="Center"/>
+
+                                </Style>
+
+                            </DataGridTextColumn.ElementStyle>
+
+                        </DataGridTextColumn>
 
                     </DataGrid.Columns>
 

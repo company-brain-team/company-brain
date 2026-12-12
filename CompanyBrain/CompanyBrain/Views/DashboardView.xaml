@@ -31,7 +31,7 @@
             <TextBlock Text="Welcome to Company Brain"
                        FontSize="15"
                        Foreground="#64748B"
-                       Margin="0,5,0,25"/>
+                       Margin="0,5,0,15"/>
 
             <!-- Global search -->
             <Grid Margin="5,0,5,10">
@@ -42,18 +42,19 @@
                 </Grid.ColumnDefinitions>
 
                 <TextBox x:Name="GlobalSearchBox"
-                         Height="45"
+                         Height="38"
                          FontSize="15"
                          Padding="10,5"
                          VerticalContentAlignment="Center"
                          BorderBrush="#CBD5E1"
                          BorderThickness="1"
+                         ToolTip="Search by customer name, customer ID, laptop ID or guide keyword"
                          KeyDown="GlobalSearchBox_KeyDown"/>
 
                 <Button x:Name="GlobalSearchButton"
                         Grid.Column="1"
                         Content="Search"
-                        Height="45"
+                        Height="38"
                         Margin="10,0,0,0"
                         Background="#2563EB"
                         Foreground="White"
@@ -126,10 +127,11 @@
             <!-- Dashboard summary cards -->
             <UniformGrid Columns="2" Rows="2">
 
+                <!-- Customer summary card -->
                 <Border Background="#F1F5F9"
                         CornerRadius="10"
                         Margin="5"
-                        Padding="20">
+                        Padding="12">
 
                     <StackPanel>
 
@@ -138,17 +140,18 @@
 
                         <TextBlock x:Name="CustomerCountText"
                                    Text="--"
-                                   FontSize="32"
+                                   FontSize="28"
                                    FontWeight="Bold"/>
 
                     </StackPanel>
 
                 </Border>
 
+                <!-- Laptop summary card -->
                 <Border Background="#F1F5F9"
                         CornerRadius="10"
                         Margin="5"
-                        Padding="20">
+                        Padding="12">
 
                     <StackPanel>
 
@@ -157,17 +160,18 @@
 
                         <TextBlock x:Name="LaptopCountText"
                                    Text="--"
-                                   FontSize="32"
+                                   FontSize="28"
                                    FontWeight="Bold"/>
 
                     </StackPanel>
 
                 </Border>
 
+                <!-- Support ticket summary card -->
                 <Border Background="#F1F5F9"
                         CornerRadius="10"
                         Margin="5"
-                        Padding="20">
+                        Padding="12">
 
                     <StackPanel>
 
@@ -176,17 +180,18 @@
 
                         <TextBlock x:Name="TicketCountText"
                                    Text="--"
-                                   FontSize="32"
+                                   FontSize="28"
                                    FontWeight="Bold"/>
 
                     </StackPanel>
 
                 </Border>
 
+                <!-- Support guide summary card -->
                 <Border Background="#F1F5F9"
                         CornerRadius="10"
                         Margin="5"
-                        Padding="20">
+                        Padding="12">
 
                     <StackPanel>
 
@@ -195,7 +200,7 @@
 
                         <TextBlock x:Name="GuideCountText"
                                    Text="--"
-                                   FontSize="32"
+                                   FontSize="28"
                                    FontWeight="Bold"/>
 
                     </StackPanel>
@@ -209,8 +214,8 @@
                     BorderBrush="#E2E8F0"
                     BorderThickness="1"
                     CornerRadius="10"
-                    Padding="20"
-                    Margin="5,20,5,5">
+                    Padding="12"
+                    Margin="5,10,5,5">
 
                 <StackPanel>
 
@@ -218,7 +223,7 @@
                                FontSize="20"
                                FontWeight="Bold"
                                Foreground="#1E293B"
-                               Margin="0,0,0,15"/>
+                               Margin="0,0,0,10"/>
 
                     <!-- Open tickets -->
                     <DockPanel Margin="0,0,0,5">
@@ -233,10 +238,10 @@
                     </DockPanel>
 
                     <ProgressBar x:Name="OpenTicketsBar"
-                                 Height="10"
+                                 Height="8"
                                  Maximum="100"
                                  Foreground="#2563EB"
-                                 Margin="0,0,0,15"/>
+                                 Margin="0,0,0,8"/>
 
                     <!-- In progress tickets -->
                     <DockPanel Margin="0,0,0,5">
@@ -251,10 +256,10 @@
                     </DockPanel>
 
                     <ProgressBar x:Name="InProgressTicketsBar"
-                                 Height="10"
+                                 Height="8"
                                  Maximum="100"
                                  Foreground="#D97706"
-                                 Margin="0,0,0,15"/>
+                                 Margin="0,0,0,8"/>
 
                     <!-- Resolved tickets -->
                     <DockPanel Margin="0,0,0,5">
@@ -269,10 +274,10 @@
                     </DockPanel>
 
                     <ProgressBar x:Name="ResolvedTicketsBar"
-                                 Height="10"
+                                 Height="8"
                                  Maximum="100"
                                  Foreground="#16A34A"
-                                 Margin="0,0,0,15"/>
+                                 Margin="0,0,0,8"/>
 
                     <!-- Closed tickets -->
                     <DockPanel Margin="0,0,0,5">
@@ -287,7 +292,7 @@
                     </DockPanel>
 
                     <ProgressBar x:Name="ClosedTicketsBar"
-                                 Height="10"
+                                 Height="8"
                                  Maximum="100"
                                  Foreground="#64748B"/>
 
@@ -299,8 +304,8 @@
             <Button x:Name="RefreshDashboardButton"
                     Content="Refresh Dashboard"
                     HorizontalAlignment="Right"
-                    Padding="15,8"
-                    Margin="5,15,5,10"
+                    Padding="12,6"
+                    Margin="5,10,5,5"
                     Click="RefreshDashboardButton_Click"/>
 
         </StackPanel>

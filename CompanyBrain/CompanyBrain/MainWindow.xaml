@@ -2,15 +2,15 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Company Brain"
-        Height="700"
-        Width="1100"
-        MinHeight="500"
-        MinWidth="800"
+        Height="800"
+        Width="1200"
+        MinHeight="600"
+        MinWidth="900"
         WindowStartupLocation="CenterScreen">
 
-    <!-- Shared button styles -->
     <Window.Resources>
 
+        <!-- Shared button style -->
         <Style TargetType="Button">
 
             <Setter Property="Background" Value="#334155"/>
@@ -18,8 +18,8 @@
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10"/>
 
-            <!-- Rounded button template -->
             <Setter Property="Template">
                 <Setter.Value>
 
@@ -27,30 +27,36 @@
 
                         <Border x:Name="ButtonBorder"
                                 Background="{TemplateBinding Background}"
-                                CornerRadius="10"
-                                Padding="10">
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
 
                             <ContentPresenter
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"/>
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
 
                         </Border>
 
-                        <!-- Button interaction effects -->
                         <ControlTemplate.Triggers>
 
-                            <!-- Mouse hover effect -->
+                            <!-- Mouse hover -->
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="ButtonBorder"
                                         Property="Opacity"
-                                        Value="0.8"/>
+                                        Value="0.85"/>
                             </Trigger>
 
-                            <!-- Button press effect -->
+                            <!-- Mouse press -->
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="ButtonBorder"
                                         Property="Opacity"
-                                        Value="0.6"/>
+                                        Value="0.65"/>
+                            </Trigger>
+
+                            <!-- Disabled button -->
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.45"/>
                             </Trigger>
 
                         </ControlTemplate.Triggers>
@@ -62,82 +68,125 @@
 
         </Style>
 
+        <!-- Sidebar navigation button style -->
+        <Style x:Key="NavigationButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource {x:Type Button}}">
+
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Margin" Value="12,4"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="#334155"/>
+
+        </Style>
+
     </Window.Resources>
 
     <!-- Main application layout -->
     <Grid Background="#F4F6F9">
 
-        <!-- Define sidebar and main content columns -->
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="220"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <!-- Sidebar navigation -->
-        <StackPanel Grid.Column="0"
-                    Background="#1E293B">
+        <Grid Grid.Column="0"
+              Background="#1E293B">
 
-            <!-- Application title -->
-            <TextBlock Text="Company Brain"
-                       Foreground="White"
-                       FontSize="22"
-                       FontWeight="Bold"
-                       Margin="20,30,10,5"/>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-            <!-- Company name -->
-            <TextBlock Text="Ember Island IT Services"
-                       Foreground="#94A3B8"
-                       FontSize="12"
-                       Margin="20,0,10,30"/>
+            <!-- Application branding -->
+            <StackPanel Grid.Row="0">
 
-            <!-- Open dashboard view -->
-            <Button Content="Dashboard"
-                    Height="45"
-                    Margin="10,5"
-                    Click="Dashboard_Click"/>
+                <TextBlock Text="Company Brain"
+                           Foreground="White"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Margin="20,30,10,5"/>
 
-            <!-- Open customer search view -->
-            <Button Content="Customers"
-                    Height="45"
-                    Margin="10,5"
-                    Click="Customers_Click"/>
+                <TextBlock Text="Ember Island IT Services"
+                           Foreground="#94A3B8"
+                           FontSize="12"
+                           Margin="20,0,10,30"/>
 
-            <!-- Open laptop search view -->
-            <Button Content="Laptops"
-                    Height="45"
-                    Margin="10,5"
-                    Click="Laptops_Click"/>
+            </StackPanel>
 
-            <!-- Open support agreements view -->
-            <Button Content="Support Agreements"
-                    Height="45"
-                    Margin="10,5"
-                    Click="SupportAgreements_Click"/>
+            <!-- Navigation buttons -->
+            <StackPanel Grid.Row="1">
 
-            <!-- Open support tickets view -->
-            <Button Content="Support Tickets"
-                    Height="45"
-                    Margin="10,5"
-                    Click="SupportTickets_Click"/>
+                <TextBlock Text="NAVIGATION"
+                           Foreground="#94A3B8"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           Margin="20,0,0,10"/>
 
-            <!-- Open support guides view -->
-            <Button Content="Support Guides"
-                    Height="45"
-                    Margin="10,5"
-                    Click="SupportGuides_Click"/>
+                <Button x:Name="DashboardButton"
+                        Content="Dashboard"
+                        Style="{StaticResource NavigationButtonStyle}"
+                        Click="Dashboard_Click"/>
 
-        </StackPanel>
+                <Button x:Name="CustomersButton"
+                        Content="Customers"
+                        Style="{StaticResource NavigationButtonStyle}"
+                        Click="Customers_Click"/>
+
+                <Button x:Name="LaptopsButton"
+                        Content="Laptops"
+                        Style="{StaticResource NavigationButtonStyle}"
+                        Click="Laptops_Click"/>
+
+                <Button x:Name="SupportAgreementsButton"
+                        Content="Support Agreements"
+                        Style="{StaticResource NavigationButtonStyle}"
+                        Click="SupportAgreements_Click"/>
+
+                <Button x:Name="SupportTicketsButton"
+                        Content="Support Tickets"
+                        Style="{StaticResource NavigationButtonStyle}"
+                        Click="SupportTickets_Click"/>
+
+                <Button x:Name="SupportGuidesButton"
+                        Content="Support Guides"
+                        Style="{StaticResource NavigationButtonStyle}"
+                        Click="SupportGuides_Click"/>
+
+            </StackPanel>
+
+            <!-- Sidebar footer -->
+            <StackPanel Grid.Row="2"
+                        Margin="20,15,20,20">
+
+                <Separator Background="#475569"
+                           Margin="0,0,0,15"/>
+
+                <TextBlock Text="Company Brain"
+                           Foreground="#94A3B8"
+                           FontSize="12"/>
+
+                <TextBlock Text="Internal Support System"
+                           Foreground="#64748B"
+                           FontSize="11"
+                           Margin="0,5,0,0"/>
+
+            </StackPanel>
+
+        </Grid>
 
         <!-- Main content area -->
         <Grid Grid.Column="1"
-              Margin="30">
+              Margin="20">
 
-            <!-- Container for the selected view -->
             <Border Background="White"
-                    CornerRadius="8"
+                    CornerRadius="10"
                     Padding="20">
 
-                <!-- Displays the currently selected view -->
                 <ContentControl x:Name="MainContent"
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"/>

@@ -2,150 +2,320 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-	<!-- Main support ticket view layout -->
-	<Grid>
+    <UserControl.Resources>
 
-		<Grid.RowDefinitions>
-			<RowDefinition Height="Auto"/>
-			<RowDefinition Height="Auto"/>
-			<RowDefinition Height="*"/>
-			<RowDefinition Height="Auto"/>
-		</Grid.RowDefinitions>
+        <!-- Format ticket status without changing backend values -->
+        <Style x:Key="TicketStatusStyle"
+               TargetType="TextBlock">
 
-		<!-- Page header -->
-		<StackPanel Grid.Row="0">
+            <Setter Property="Text"
+                    Value="{Binding Status}"/>
 
-			<TextBlock Text="Support Tickets"
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+            <Setter Property="Foreground"
+                    Value="#64748B"/>
+
+            <Style.Triggers>
+
+                <DataTrigger Binding="{Binding Status}" Value="open">
+                    <Setter Property="Text" Value="Open"/>
+                    <Setter Property="Foreground" Value="#2563EB"/>
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding Status}" Value="in_progress">
+                    <Setter Property="Text" Value="In Progress"/>
+                    <Setter Property="Foreground" Value="#D97706"/>
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding Status}" Value="resolved">
+                    <Setter Property="Text" Value="Resolved"/>
+                    <Setter Property="Foreground" Value="#16A34A"/>
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding Status}" Value="closed">
+                    <Setter Property="Text" Value="Closed"/>
+                    <Setter Property="Foreground" Value="#64748B"/>
+                </DataTrigger>
+
+            </Style.Triggers>
+
+        </Style>
+
+    </UserControl.Resources>
+
+    <!-- Main support ticket view layout -->
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Page header -->
+        <StackPanel Grid.Row="0">
+
+            <TextBlock Text="Support Tickets"
                        FontSize="28"
                        FontWeight="Bold"
                        Foreground="#1E293B"/>
 
-			<TextBlock Text="View customer and device support history"
+            <TextBlock Text="View customer and device support history"
+                       FontSize="15"
                        Foreground="#64748B"
-                       Margin="0,5,0,20"/>
+                       Margin="0,5,0,15"/>
 
-		</StackPanel>
+        </StackPanel>
 
-		<!-- Search and status filters -->
-		<Grid Grid.Row="1" Margin="0,0,0,15">
+        <!-- Search and status filters -->
+        <Grid Grid.Row="1" Margin="0,0,0,15">
 
-			<Grid.ColumnDefinitions>
-				<ColumnDefinition Width="*"/>
-				<ColumnDefinition Width="Auto"/>
-				<ColumnDefinition Width="Auto"/>
-			</Grid.ColumnDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
 
-			<TextBox x:Name="SearchTextBox"
+            <!-- Ticket search input -->
+            <TextBox x:Name="SearchTextBox"
                      Grid.Column="0"
-                     Height="35"
-                     Padding="8"
+                     Height="38"
+                     FontSize="15"
+                     Padding="10,5"
                      VerticalContentAlignment="Center"
+                     BorderBrush="#CBD5E1"
+                     BorderThickness="1"
                      TextChanged="SearchTextBox_TextChanged"
                      ToolTip="Search by ticket number, title or description"/>
 
-			<ComboBox x:Name="StatusComboBox"
+            <!-- Ticket status filter -->
+            <ComboBox x:Name="StatusComboBox"
                       Grid.Column="1"
                       Width="140"
-                      Height="35"
+                      Height="38"
+                      FontSize="14"
+                      Padding="8,5"
                       Margin="10,0,0,0"
                       VerticalContentAlignment="Center"
+                      ToolTip="Filter tickets by status"
                       SelectionChanged="StatusComboBox_SelectionChanged"/>
 
-			<Button x:Name="RefreshButton"
+            <!-- Refresh ticket data -->
+            <Button x:Name="RefreshButton"
                     Grid.Column="2"
                     Content="Refresh"
-                    Width="90"
-                    Height="35"
+                    Width="100"
+                    Height="38"
                     Margin="10,0,0,0"
+                    Background="#2563EB"
+                    Foreground="White"
                     Click="RefreshButton_Click"/>
 
-		</Grid>
+        </Grid>
 
-		<!-- Support ticket table -->
-		<DataGrid x:Name="TicketsDataGrid"
+        <!-- Support ticket table -->
+        <DataGrid x:Name="TicketsDataGrid"
                   Grid.Row="2"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   CanUserAddRows="False"
+                  Background="White"
+                  BorderBrush="#CBD5E1"
+                  BorderThickness="1"
+                  RowBackground="White"
+                  AlternatingRowBackground="#F1F5F9"
+                  AlternationCount="2"
+                  RowHeight="36"
+                  ColumnHeaderHeight="38"
+                  GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="#E2E8F0"
+                  HeadersVisibility="Column"
                   SelectionMode="Single"
-                  SelectionUnit="FullRow"
-                  Background="White">
+                  SelectionUnit="FullRow">
 
-			<DataGrid.Columns>
+            <!-- Column header styling -->
+            <DataGrid.ColumnHeaderStyle>
 
-				<DataGridTextColumn Header="Ticket ID"
+                <Style TargetType="DataGridColumnHeader">
+
+                    <Setter Property="Background"
+                            Value="#E2E8F0"/>
+
+                    <Setter Property="Foreground"
+                            Value="#1E293B"/>
+
+                    <Setter Property="FontWeight"
+                            Value="SemiBold"/>
+
+                    <Setter Property="Padding"
+                            Value="10,5"/>
+
+                    <Setter Property="BorderThickness"
+                            Value="0,0,0,1"/>
+
+                    <Setter Property="BorderBrush"
+                            Value="#CBD5E1"/>
+
+                </Style>
+
+            </DataGrid.ColumnHeaderStyle>
+
+            <!-- Support ticket columns -->
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="Ticket ID"
                                     Binding="{Binding TicketNumber}"
                                     Width="*"/>
 
-				<DataGridTextColumn Header="Customer ID"
+                <DataGridTextColumn Header="Customer ID"
                                     Binding="{Binding CustomerId}"
                                     Width="*"/>
 
-				<DataGridTextColumn Header="Laptop ID"
+                <DataGridTextColumn Header="Laptop ID"
                                     Binding="{Binding LaptopId}"
                                     Width="*"/>
 
-				<DataGridTextColumn Header="Title"
+                <DataGridTextColumn Header="Title"
                                     Binding="{Binding Title}"
-                                    Width="2*"/>
+                                    Width="2.5*"/>
 
-				<DataGridTextColumn Header="Status"
-                                    Binding="{Binding Status}"
-                                    Width="*"/>
+                <!-- Formatted ticket status -->
+                <DataGridTemplateColumn Header="Status"
+                                        SortMemberPath="Status"
+                                        Width="1.5*">
 
-			</DataGrid.Columns>
+                    <DataGridTemplateColumn.CellTemplate>
 
-		</DataGrid>
+                        <DataTemplate>
 
-		<!-- Selected ticket details -->
-		<Border Grid.Row="3"
+                            <TextBlock Style="{StaticResource TicketStatusStyle}"
+                                       VerticalAlignment="Center"
+                                       Margin="5,0"/>
+
+                        </DataTemplate>
+
+                    </DataGridTemplateColumn.CellTemplate>
+
+                </DataGridTemplateColumn>
+
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+        <!-- Selected ticket details -->
+        <Border Grid.Row="3"
                 Background="#F8FAFC"
                 BorderBrush="#E2E8F0"
                 BorderThickness="1"
                 CornerRadius="8"
-                Padding="15"
+                Padding="12"
                 Margin="0,15,0,0"
                 DataContext="{Binding SelectedItem, ElementName=TicketsDataGrid}">
 
-			<StackPanel>
+            <StackPanel>
 
-				<TextBlock Text="Ticket Details"
+                <TextBlock Text="Ticket Details"
                            FontSize="20"
                            FontWeight="Bold"
                            Foreground="#1E293B"
                            Margin="0,0,0,10"/>
 
-				<TextBlock Text="{Binding TicketNumber}"
-                           FontWeight="Bold"
-                           Foreground="#2563EB"/>
+                <!-- Instructions when no ticket is selected -->
+                <TextBlock Text="Select a ticket to view its details."
+                           Foreground="#64748B">
 
-				<TextBlock Text="{Binding Title}"
-                           FontSize="16"
-                           FontWeight="SemiBold"
-                           TextWrapping="Wrap"
-                           Margin="0,5,0,5"/>
+                    <TextBlock.Style>
 
-				<TextBlock Text="{Binding Status}"
-                           Foreground="#64748B"
-                           Margin="0,0,0,10"/>
+                        <Style TargetType="TextBlock">
 
-				<TextBlock Text="Description"
-                           FontWeight="Bold"
-                           Margin="0,0,0,5"/>
+                            <Setter Property="Visibility"
+                                    Value="Collapsed"/>
 
-				<ScrollViewer MaxHeight="150"
-                              VerticalScrollBarVisibility="Auto">
+                            <Style.Triggers>
 
-					<TextBlock Text="{Binding Description}"
+                                <DataTrigger Binding="{Binding SelectedItem, ElementName=TicketsDataGrid}"
+                                             Value="{x:Null}">
+
+                                    <Setter Property="Visibility"
+                                            Value="Visible"/>
+
+                                </DataTrigger>
+
+                            </Style.Triggers>
+
+                        </Style>
+
+                    </TextBlock.Style>
+
+                </TextBlock>
+
+                <!-- Display details only when a ticket is selected -->
+                <StackPanel>
+
+                    <StackPanel.Style>
+
+                        <Style TargetType="StackPanel">
+
+                            <Style.Triggers>
+
+                                <DataTrigger Binding="{Binding SelectedItem, ElementName=TicketsDataGrid}"
+                                             Value="{x:Null}">
+
+                                    <Setter Property="Visibility"
+                                            Value="Collapsed"/>
+
+                                </DataTrigger>
+
+                            </Style.Triggers>
+
+                        </Style>
+
+                    </StackPanel.Style>
+
+                    <!-- Ticket number and status -->
+                    <DockPanel Margin="0,0,0,5">
+
+                        <TextBlock Style="{StaticResource TicketStatusStyle}"
+                                   DockPanel.Dock="Right"/>
+
+                        <TextBlock Text="{Binding TicketNumber}"
+                                   FontWeight="Bold"
+                                   Foreground="#2563EB"/>
+
+                    </DockPanel>
+
+                    <!-- Ticket title -->
+                    <TextBlock Text="{Binding Title}"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="#1E293B"
                                TextWrapping="Wrap"
-                               Foreground="#334155"/>
+                               Margin="0,5,0,10"/>
 
-				</ScrollViewer>
+                    <!-- Ticket description -->
+                    <TextBlock Text="Description"
+                               FontWeight="Bold"
+                               Foreground="#1E293B"
+                               Margin="0,0,0,5"/>
 
-			</StackPanel>
+                    <ScrollViewer MaxHeight="120"
+                                  VerticalScrollBarVisibility="Auto">
 
-		</Border>
+                        <TextBlock Text="{Binding Description}"
+                                   TextWrapping="Wrap"
+                                   Foreground="#334155"/>
 
-	</Grid>
+                    </ScrollViewer>
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
 
 </UserControl>

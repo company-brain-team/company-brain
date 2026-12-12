@@ -1,52 +1,87 @@
-﻿using System.Windows;
+﻿
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
 using CompanyBrain.Views;
 
 namespace CompanyBrain
 {
     public partial class MainWindow : Window
     {
+        private Button? _activeButton;
+
+        private readonly Brush _activeColor =
+            new SolidColorBrush(Color.FromRgb(37, 99, 235));
+
+        private readonly Brush _defaultColor =
+            new SolidColorBrush(Color.FromRgb(51, 65, 85));
+
         public MainWindow()
         {
             InitializeComponent();
 
-            // Display the dashboard when the application starts
-            MainContent.Content = new DashboardView();
+            // Display dashboard on application startup
+            NavigateTo(new DashboardView(), DashboardButton);
         }
 
-        // Open the dashboard view
+        // Change the current view and highlight its navigation button
+        private void NavigateTo(UserControl view, Button button)
+        {
+            // Reset the previously active button
+            if (_activeButton != null)
+            {
+                _activeButton.Background = _defaultColor;
+            }
+
+            // Highlight the selected navigation button
+            button.Background = _activeColor;
+
+            _activeButton = button;
+
+            // Display the selected view
+            MainContent.Content = view;
+        }
+
+        // Open dashboard
         private void Dashboard_Click(object sender, RoutedEventArgs e)
         {
-            MainContent.Content = new DashboardView();
+            NavigateTo(new DashboardView(), DashboardButton);
         }
 
-        // Open the customer search view
+        // Open customers
         private void Customers_Click(object sender, RoutedEventArgs e)
         {
-            MainContent.Content = new CustomersView();
+            NavigateTo(new CustomersView(), CustomersButton);
         }
 
-        // Open the laptop search view
+        // Open laptops
         private void Laptops_Click(object sender, RoutedEventArgs e)
         {
-            MainContent.Content = new LaptopsView();
+            NavigateTo(new LaptopsView(), LaptopsButton);
         }
 
-        // Open the support agreements view
+        // Open support agreements
         private void SupportAgreements_Click(object sender, RoutedEventArgs e)
         {
-            MainContent.Content = new SupportAgreementsView();
+            NavigateTo(
+                new SupportAgreementsView(),
+                SupportAgreementsButton);
         }
 
-        // Open the support tickets view
+        // Open support tickets
         private void SupportTickets_Click(object sender, RoutedEventArgs e)
         {
-            MainContent.Content = new SupportTicketsView();
+            NavigateTo(
+                new SupportTicketsView(),
+                SupportTicketsButton);
         }
 
-        // Open the support guides view
+        // Open support guides
         private void SupportGuides_Click(object sender, RoutedEventArgs e)
         {
-            MainContent.Content = new SupportGuidesView();
+            NavigateTo(
+                new SupportGuidesView(),
+                SupportGuidesButton);
         }
     }
 }

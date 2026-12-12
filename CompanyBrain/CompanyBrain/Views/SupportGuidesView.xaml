@@ -2,148 +2,286 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-	<!-- Main support guide view layout -->
-	<Grid>
+    <UserControl.Resources>
 
-		<Grid.RowDefinitions>
-			<RowDefinition Height="Auto"/>
-			<RowDefinition Height="Auto"/>
-			<RowDefinition Height="*"/>
-		</Grid.RowDefinitions>
+        <!-- Support guide list item styling -->
+        <Style x:Key="GuideListItemStyle"
+               TargetType="ListBoxItem">
 
-		<!-- Page header -->
-		<StackPanel Grid.Row="0">
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Stretch"/>
 
-			<TextBlock Text="Support Guides"
+            <Setter Property="Padding"
+                    Value="10"/>
+
+            <Setter Property="Margin"
+                    Value="4,2"/>
+
+            <Setter Property="Background"
+                    Value="White"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="ListBoxItem">
+
+                        <Border x:Name="ItemBorder"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}"
+                                CornerRadius="6">
+
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <!-- Highlight item when hovering -->
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+
+                                <Setter TargetName="ItemBorder"
+                                        Property="Background"
+                                        Value="#F1F5F9"/>
+
+                            </Trigger>
+
+                            <!-- Highlight selected guide -->
+                            <Trigger Property="IsSelected"
+                                     Value="True">
+
+                                <Setter TargetName="ItemBorder"
+                                        Property="Background"
+                                        Value="#DBEAFE"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+    </UserControl.Resources>
+
+    <!-- Main support guide view layout -->
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Page header -->
+        <StackPanel Grid.Row="0">
+
+            <TextBlock Text="Support Guides"
                        FontSize="28"
                        FontWeight="Bold"
                        Foreground="#1E293B"/>
 
-			<TextBlock Text="Search support guides by keyword"
+            <TextBlock Text="Search support guides by keyword"
+                       FontSize="15"
                        Foreground="#64748B"
-                       Margin="0,5,0,20"/>
+                       Margin="0,5,0,15"/>
 
-		</StackPanel>
+        </StackPanel>
 
-		<!-- Support guide search -->
-		<Grid Grid.Row="1" Margin="0,0,0,20">
+        <!-- Support guide search -->
+        <Grid Grid.Row="1" Margin="0,0,0,15">
 
-			<Grid.ColumnDefinitions>
-				<ColumnDefinition Width="*"/>
-				<ColumnDefinition Width="100"/>
-			</Grid.ColumnDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="110"/>
+            </Grid.ColumnDefinitions>
 
-			<TextBox x:Name="GuideSearchBox"
-                     Height="40"
-                     Padding="10"
+            <!-- Guide search input -->
+            <TextBox x:Name="GuideSearchBox"
+                     Height="38"
+                     FontSize="15"
+                     Padding="10,5"
                      VerticalContentAlignment="Center"
+                     BorderBrush="#CBD5E1"
+                     BorderThickness="1"
                      KeyDown="GuideSearchBox_KeyDown"
                      ToolTip="Search support guides by keyword"/>
 
-			<Button x:Name="SearchButton"
+            <!-- Search button -->
+            <Button x:Name="SearchButton"
                     Grid.Column="1"
                     Content="Search"
+                    Height="38"
                     Margin="10,0,0,0"
                     Background="#2563EB"
                     Foreground="White"
                     Click="SearchButton_Click"/>
 
-		</Grid>
+        </Grid>
 
-		<!-- Guide results and document content -->
-		<Grid Grid.Row="2">
+        <!-- Guide results and document content -->
+        <Grid Grid.Row="2">
 
-			<Grid.ColumnDefinitions>
-				<ColumnDefinition Width="250"/>
-				<ColumnDefinition Width="*"/>
-			</Grid.ColumnDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-			<!-- Available support guides -->
-			<ListBox x:Name="GuidesListBox"
-                     Grid.Column="0"
-                     Margin="0,0,10,0"
-                     HorizontalContentAlignment="Stretch"
-                     SelectionChanged="GuidesListBox_SelectionChanged">
+            <!-- Available support guides panel -->
+            <Border Grid.Column="0"
+                    Background="White"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Margin="0,0,10,0">
 
-				<ListBox.ItemTemplate>
+                <Grid>
 
-					<DataTemplate>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
 
-						<StackPanel Margin="5">
+                    <!-- Guide list header -->
+                    <Border Grid.Row="0"
+                            Background="#E2E8F0"
+                            CornerRadius="7,7,0,0"
+                            Padding="12,10">
 
-							<TextBlock Text="{Binding Title}"
-                                       FontWeight="SemiBold"
-                                       TextWrapping="Wrap"
-                                       Foreground="#1E293B"/>
+                        <TextBlock Text="Available Guides"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="#1E293B"/>
 
-							<TextBlock Text="{Binding Version,
-                                       StringFormat='Version {0}'}"
-                                       FontSize="12"
-                                       Foreground="#64748B"
-                                       Margin="0,5,0,0"/>
+                    </Border>
 
-						</StackPanel>
+                    <!-- Available support guides -->
+                    <ListBox x:Name="GuidesListBox"
+                             Grid.Row="1"
+                             Background="White"
+                             BorderThickness="0"
+                             Padding="4"
+                             HorizontalContentAlignment="Stretch"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             ItemContainerStyle="{StaticResource GuideListItemStyle}"
+                             SelectionChanged="GuidesListBox_SelectionChanged">
 
-					</DataTemplate>
+                        <ListBox.ItemTemplate>
 
-				</ListBox.ItemTemplate>
+                            <DataTemplate>
 
-			</ListBox>
+                                <StackPanel>
 
-			<!-- Selected support guide -->
-			<Border Grid.Column="1"
-                    Background="#F1F5F9"
-                    CornerRadius="10"
+                                    <!-- Guide title -->
+                                    <TextBlock Text="{Binding Title}"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               TextWrapping="Wrap"
+                                               Foreground="#1E293B"/>
+
+                                    <!-- Guide version -->
+                                    <TextBlock Text="{Binding Version,
+                                               StringFormat='Version {0}'}"
+                                               FontSize="12"
+                                               Foreground="#64748B"
+                                               Margin="0,5,0,0"/>
+
+                                </StackPanel>
+
+                            </DataTemplate>
+
+                        </ListBox.ItemTemplate>
+
+                    </ListBox>
+
+                </Grid>
+
+            </Border>
+
+            <!-- Selected support guide -->
+            <Border Grid.Column="1"
+                    Background="White"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="1"
+                    CornerRadius="8"
                     Padding="15">
 
-				<Grid>
+                <Grid>
 
-					<Grid.RowDefinitions>
-						<RowDefinition Height="Auto"/>
-						<RowDefinition Height="*"/>
-					</Grid.RowDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
 
-					<!-- Selected guide title and version -->
-					<StackPanel Grid.Row="0"
-                                Margin="0,0,0,10">
+                    <!-- Selected guide title and version -->
+                    <StackPanel Grid.Row="0"
+                                Margin="0,0,0,12">
 
-						<TextBlock x:Name="GuideTitleText"
+                        <TextBlock x:Name="GuideTitleText"
                                    Text="Guide Content"
                                    FontSize="22"
                                    FontWeight="Bold"
                                    TextWrapping="Wrap"
                                    Foreground="#1E293B"/>
 
-						<TextBlock x:Name="GuideVersionText"
+                        <TextBlock x:Name="GuideVersionText"
+                                   FontSize="13"
                                    Foreground="#64748B"
                                    Margin="0,5,0,0"/>
 
-					</StackPanel>
+                    </StackPanel>
 
-					<!-- Formatted Markdown document -->
-					<FlowDocumentScrollViewer
+                    <!-- Separator between header and document -->
+                    <Border Grid.Row="1"
+                            Height="1"
+                            Background="#E2E8F0"
+                            Margin="0,0,0,12"/>
+
+                    <!-- Formatted Markdown document -->
+                    <FlowDocumentScrollViewer
                         x:Name="GuideContentViewer"
-                        Grid.Row="1"
+                        Grid.Row="2"
+                        Background="White"
                         VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled"
                         IsToolBarVisible="False">
 
-						<FlowDocument>
+                        <FlowDocument FontSize="14"
+                                      Foreground="#334155"
+                                      PagePadding="5">
 
-							<Paragraph>
-								Select a support guide
-								to view its content.
-							</Paragraph>
+                            <Paragraph Foreground="#64748B">
+                                Select a support guide
+                                to view its content.
+                            </Paragraph>
 
-						</FlowDocument>
+                        </FlowDocument>
 
-					</FlowDocumentScrollViewer>
+                    </FlowDocumentScrollViewer>
 
-				</Grid>
+                </Grid>
 
-			</Border>
+            </Border>
 
-		</Grid>
+        </Grid>
 
-	</Grid>
+        <!-- Instructions for viewing support guides -->
+        <TextBlock Grid.Row="3"
+                   Text="Select a guide to view its current version."
+                   FontSize="12"
+                   Foreground="#64748B"
+                   Margin="0,10,0,0"/>
+
+    </Grid>
 
 </UserControl>
