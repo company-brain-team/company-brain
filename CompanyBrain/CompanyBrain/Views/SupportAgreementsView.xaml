@@ -5,10 +5,11 @@
     <!-- Main support agreement view layout -->
     <Grid>
 
-        <!-- Define rows for header and agreement table -->
+        <!-- Define rows for header, table and instructions -->
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Page header -->
@@ -20,45 +21,85 @@
                        Foreground="#1E293B"/>
 
             <TextBlock Text="View customer support agreements"
+                       FontSize="15"
                        Foreground="#64748B"
-                       Margin="0,5,0,20"/>
+                       Margin="0,5,0,15"/>
 
         </StackPanel>
 
-        <!-- Table displaying customer support agreements -->
+        <!-- Support agreement table -->
         <DataGrid x:Name="AgreementsDataGrid"
                   Grid.Row="1"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   CanUserAddRows="False"
-                  Background="White">
+                  Background="White"
+                  BorderBrush="#CBD5E1"
+                  BorderThickness="1"
+                  RowBackground="White"
+                  AlternatingRowBackground="#F1F5F9"
+                  AlternationCount="2"
+                  RowHeight="36"
+                  ColumnHeaderHeight="38"
+                  GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="#E2E8F0"
+                  HeadersVisibility="Column"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  MouseDoubleClick="AgreementsDataGrid_MouseDoubleClick">
 
-            <!-- Define support agreement table columns -->
+            <!-- Column header styling -->
+            <DataGrid.ColumnHeaderStyle>
+
+                <Style TargetType="DataGridColumnHeader">
+
+                    <Setter Property="Background"
+                            Value="#E2E8F0"/>
+
+                    <Setter Property="Foreground"
+                            Value="#1E293B"/>
+
+                    <Setter Property="FontWeight"
+                            Value="SemiBold"/>
+
+                    <Setter Property="Padding"
+                            Value="10,5"/>
+
+                    <Setter Property="BorderThickness"
+                            Value="0,0,0,1"/>
+
+                    <Setter Property="BorderBrush"
+                            Value="#CBD5E1"/>
+
+                </Style>
+
+            </DataGrid.ColumnHeaderStyle>
+
+            <!-- Support agreement table columns -->
             <DataGrid.Columns>
 
-                <!-- Unique support agreement identifier -->
                 <DataGridTextColumn Header="Agreement ID"
-                                    Binding="{Binding AgreementId}"
+                                    Binding="{Binding Id}"
                                     Width="*"/>
 
-                <!-- Customer associated with the agreement -->
-                <DataGridTextColumn Header="Customer"
-                                    Binding="{Binding CustomerName}"
+                <DataGridTextColumn Header="Customer ID"
+                                    Binding="{Binding CustomerId}"
                                     Width="*"/>
 
-                <!-- Customer support service level -->
-                <DataGridTextColumn Header="Support Level"
-                                    Binding="{Binding SupportLevel}"
-                                    Width="*"/>
-
-                <!-- Indicates whether a loan laptop is included -->
-                <DataGridCheckBoxColumn Header="Loan Laptop"
-                                        Binding="{Binding LoanLaptopIncluded}"
-                                        Width="*"/>
+                <DataGridTextColumn Header="Filename"
+                                    Binding="{Binding Filename}"
+                                    Width="3*"/>
 
             </DataGrid.Columns>
 
         </DataGrid>
+
+        <!-- Instructions for opening support agreement PDFs -->
+        <TextBlock Grid.Row="2"
+                   Text="Double-click an agreement to open its PDF document."
+                   FontSize="12"
+                   Foreground="#64748B"
+                   Margin="0,10,0,0"/>
 
     </Grid>
 
