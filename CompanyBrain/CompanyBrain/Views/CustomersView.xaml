@@ -39,15 +39,17 @@
             <TextBox x:Name="CustomerSearchBox"
                      Height="40"
                      Padding="10"
-                     VerticalContentAlignment="Center"/>
+                     VerticalContentAlignment="Center"
+                     KeyDown="CustomerSearchBox_KeyDown"/>
 
             <!-- Button for executing the customer search -->
-            <Button Grid.Column="1"
-                    Content="Search"
-                    Margin="10,0,0,0"
-                    Background="#2563EB"
-                    Foreground="White"/>
-
+            <Button x:Name="CustomerSearchButton"
+                Grid.Column="1"
+                Content="Search"
+                Margin="10,0,0,0"
+                Background="#2563EB"
+                Foreground="White"
+                Click="SearchButton_Click"/>
         </Grid>
 
         <!-- Table displaying customer search results -->
