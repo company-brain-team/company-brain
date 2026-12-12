@@ -1,0 +1,7 @@
+id,asset_tag,customer_id,model,serial_number
+1,LT-1042,1,Lenovo ThinkPad T14,SN100001
+2,LT-1043,2,Dell Latitude 5440,SN100002
+3,LT-1044,3,HP EliteBook 840,SN100003
+4,LT-1045,4,Lenovo ThinkPad X1,SN100004
+5,LT-1046,5,Dell Latitude 7440,SN100005
+6,LT-1047,1,HP ProBook 450,SN100006
