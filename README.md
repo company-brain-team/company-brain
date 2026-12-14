@@ -7,6 +7,7 @@ Three parts live in this repository.
 | Desktop client | `CompanyBrain/` | Eero |
 | Backend API | `backend/` | Serhii |
 | Database | `database/` | Jere |
+| Infrastructure | `Infra/` | Natalia |
 
 The infrastructure containers and Nginx are not in this repository yet. The client talks only to the API at `http://localhost:8090/`. The API reads MariaDB. The database password for this local run is `local-demo`. It is not the school password.
 
