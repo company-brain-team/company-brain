@@ -1,0 +1,17 @@
+# Firewall for LXC 2 (API, 10.0.3.126)
+# Only Nginx on LXC 1 may call the API on port 8080.
+# Everything else (SSH and so on) is left alone, so this cannot lock anyone out.
+
+table inet companybrain
+delete table inet companybrain
+
+table inet companybrain {
+    chain input {
+        type filter hook input priority 0; policy accept;
+
+        iif "lo" accept
+
+        tcp dport 8080 ip saddr 10.0.3.125 accept
+        tcp dport 8080 counter drop
+    }
+}
